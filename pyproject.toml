@@ -8,8 +8,10 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "mnimt"
-version = "1.0.0"
-description = "Offline, bilingual desktop tool for calibrated two-point measurement of object dimensions in images"
+# Provisional metadata for the audited legacy v0.243 desktop baseline.
+# This repository is a documentation scaffold and does not yet contain a runnable package.
+version = "0.243.0"
+description = "Publication metadata for the legacy MNIMT v0.243 manual image-measurement desktop baseline (documentation scaffold; no runnable package yet)"
 readme = "README.md"
 requires-python = ">=3.12"
 license = { text = "MIT" }
@@ -19,17 +21,16 @@ authors = [
 keywords = [
     "image analysis",
     "dimensional measurement",
+    "manual measurement",
     "calibration",
-    "provenance",
     "agricultural engineering",
+    "research software",
 ]
 classifiers = [
-    "Development Status :: 5 - Production/Stable",
-    "Environment :: X11 Applications",
+    "Development Status :: 1 - Planning",
     "Environment :: Win32 (MS Windows)",
     "Intended Audience :: Science/Research",
     "License :: OSI Approved :: MIT License",
-    "Natural Language :: Arabic",
     "Natural Language :: English",
     "Operating System :: Microsoft :: Windows",
     "Programming Language :: Python :: 3.12",
@@ -41,8 +42,6 @@ dependencies = [
     "scipy>=1.11,<2.0",
     "Pillow>=10.0,<12.0",
     "pandas>=2.0,<4.0",
-    "openpyxl>=3.1,<4.0",
-    "ttkbootstrap>=1.10,<2.0",
 ]
 
 [project.optional-dependencies]
@@ -53,9 +52,6 @@ Homepage = "https://github.com/elsayed1977/MegaNourImageMeasurementTool"
 Repository = "https://github.com/elsayed1977/MegaNourImageMeasurementTool"
 Issues = "https://github.com/elsayed1977/MegaNourImageMeasurementTool/issues"
 Changelog = "https://github.com/elsayed1977/MegaNourImageMeasurementTool/blob/main/CHANGELOG.md"
-
-[project.scripts]
-mnimt = "mnimt.__main__:main"
 
 # ── إعداد الفحص والاختبار ──
 [tool.ruff]

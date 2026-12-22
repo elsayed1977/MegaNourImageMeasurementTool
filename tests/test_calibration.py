@@ -1,9 +1,9 @@
-# ═══ (2026-10-04) اختبارات نواة القياس — هيكل جاهز يعمل بعد نقل الشيفرة ═══
+# ═══ (2026-10-04، صُحِّح 2026-12-22) اختبارات نواة القياس — لا تعمل قبل إضافة الشيفرة ═══
 """Tests for the measurement core.
 
-The measurement core is ported from the validated v0.243 build into ``src/mnimt/core``.
-Until that port lands, these tests skip cleanly so that the suite stays green; once the
-package exists, they run and must pass.
+The planned measurement core is absent from this documentation-only repository. Until a
+tested core is actually added, these tests must not be presented as validation: the
+module-level importorskip below removes the whole module from the run.
 
 The measurements they check are the ones that carry scientific weight:
 
@@ -19,7 +19,7 @@ import pytest
 
 core = pytest.importorskip(
     "mnimt.core",
-    reason="measurement core not yet ported (see CHANGELOG v1.0.0)",
+    reason="measurement core not present in this documentation-only repository",
 )
 
 

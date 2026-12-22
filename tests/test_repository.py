@@ -1,10 +1,10 @@
 # ═══ (2026-10-04) اختبارات ثوابت المستودع — تنجح من اليوم الأول ═══
 """Repository-invariant tests.
 
-These tests check properties of the repository itself — the files that JOSS and
-SoftwareX require, the consistency of the declared version, and the absence of
-committed research data. They pass before the measurement core is ported, so the
-continuous-integration badge is meaningful from the first commit.
+These tests check properties of the repository itself — presence of files, consistency
+of the provisional version and the absence of committed research data. They are not
+tests of the measurement software and a passing result here does not imply that a
+measurement core exists or works.
 """
 
 from __future__ import annotations

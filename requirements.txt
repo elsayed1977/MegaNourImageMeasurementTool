@@ -1,9 +1,9 @@
-# Mega Nour Image Measurement Tool — runtime dependencies
+# Mega Nour Image Measurement Tool — third-party modules imported by the legacy v0.243 desktop source
 # Python 3.12 · Windows 10/11 (64-bit)
 #
 # ملاحظة: tkinter جزء من المكتبة القياسية — لا يُدرج هنا.
-# حُدِّدت الإصدارات بمدى آمن قدر الإمكان؛ سيُضبَّط لاحقًا بـ pip freeze
-# من البيئة التي نُفِّذ فيها الإصدار 1.0.
+# These ranges are provisional. They have not been pinned from a reproducible build
+# environment and the legacy executable has not been rebuilt or validated from them.
 
 # ── الرؤية والمعالجة ──
 opencv-python>=4.8,<5.0
@@ -13,7 +13,6 @@ Pillow>=10.0,<12.0
 
 # ── البيانات والتصدير ──
 pandas>=2.0,<4.0
-openpyxl>=3.1,<4.0
 
-# ── الواجهة ──
-ttkbootstrap>=1.10,<2.0
+# v0.243 uses standard-library tkinter/ttk; ttkbootstrap and openpyxl are not imported
+# by the shipped source and were removed from this list. CSV export uses pandas.
