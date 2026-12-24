@@ -16,6 +16,16 @@ from mnimt.gui import MeasurementApp
 pytestmark = pytest.mark.gui
 
 
+def _new_root() -> tk.Tk:
+    try:
+        return tk.Tk()
+    except tk.TclError as exc:
+        # Some hosted Windows Python installations ship tkinter without Tcl/Tk data.
+        # The core/session/export tests still run there; GUI behaviour is exercised
+        # on Ubuntu under Xvfb and on local Windows Python installations.
+        pytest.skip(f"Tk runtime unavailable in this environment: {exc}")
+
+
 def _click(app: MeasurementApp, root: tk.Tk, point: tuple[float, float]) -> None:
     x, y = app._to_canvas(point)
     app.on_canvas_click(SimpleNamespace(x=x, y=y))
@@ -29,7 +39,7 @@ def test_open_calibrate_measure_and_export_through_ui(tmp_path) -> None:
     image.save(image_path)
     csv_path = tmp_path / "gui-export.csv"
 
-    root = tk.Tk()
+    root = _new_root()
     root.geometry("1100x720+80+80")
     try:
         app = MeasurementApp(root)
@@ -99,7 +109,7 @@ def test_open_calibrate_measure_and_export_through_ui(tmp_path) -> None:
 def test_ui_blocks_second_length_until_width_and_undo_unlocks(tmp_path) -> None:
     image_path = tmp_path / "synthetic_square.png"
     Image.new("RGB", (400, 300), "white").save(image_path)
-    root = tk.Tk()
+    root = _new_root()
     root.geometry("1100x720+80+80")
     try:
         app = MeasurementApp(root)
