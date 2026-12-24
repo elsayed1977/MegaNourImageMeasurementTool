@@ -154,3 +154,45 @@ def test_calibration_rejects_invalid_reference(reference_px: float, reference_mm
 def test_empty_plausibility_spec_reports_empty() -> None:
     assert PlausibilitySpec().is_empty
     assert not PlausibilitySpec(length_range_mm=PlausibleRange(25.0, 45.0)).is_empty
+
+
+@pytest.mark.parametrize("bad_value", ["not-a-number", None, object()])
+def test_numeric_inputs_reject_non_numeric_values(bad_value: object) -> None:
+    with pytest.raises(ValueError, match="finite number"):
+        core.pixels_to_mm(bad_value, 5.0)  # type: ignore[arg-type]
+
+
+def test_plausibility_rejects_wrong_range_types() -> None:
+    with pytest.raises(TypeError, match="plausible_range"):
+        core.check_plausibility(30.0, "25-45")  # type: ignore[arg-type]
+    with pytest.raises(TypeError, match="length_range_mm"):
+        PlausibilitySpec(length_range_mm=(25.0, 45.0))  # type: ignore[arg-type]
+    with pytest.raises(TypeError, match="width_range_mm"):
+        PlausibilitySpec(width_range_mm="10-20")  # type: ignore[arg-type]
+
+
+def test_range_label_formats_and_blank_none() -> None:
+    assert core.range_label(None) == ""
+    assert core.range_label(PlausibleRange(25.0, 45.0)) == "25-45"
+
+
+@pytest.mark.parametrize("bad_scale", [0.0, -1.0, math.nan, math.inf, "bad"])
+def test_direct_calibration_constructor_validates_scale(bad_scale: object) -> None:
+    with pytest.raises(ValueError, match="px_per_mm"):
+        Calibration(bad_scale)  # type: ignore[arg-type]
+
+
+def test_direct_calibration_constructor_validates_optional_reference() -> None:
+    with pytest.raises(ValueError, match="supplied together"):
+        Calibration(5.0, reference_px=100.0)
+    with pytest.raises(ValueError, match="supplied together"):
+        Calibration(5.0, reference_mm=20.0)
+    with pytest.raises(ValueError, match="reference values"):
+        Calibration(5.0, reference_px="bad", reference_mm=20.0)  # type: ignore[arg-type]
+    with pytest.raises(ValueError, match="reference_px"):
+        Calibration(5.0, reference_px=0.0, reference_mm=20.0)
+    with pytest.raises(ValueError, match="reference_mm"):
+        Calibration(5.0, reference_px=100.0, reference_mm=-1.0)
+    valid = Calibration(5.0, reference_px=100, reference_mm=20)
+    assert valid.reference_px == 100.0
+    assert valid.reference_mm == 20.0

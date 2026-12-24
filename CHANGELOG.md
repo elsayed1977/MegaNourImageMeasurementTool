@@ -21,6 +21,7 @@ This is a clean manual implementation, not a tag or archival release. It has no 
 - Real unit, workflow, export and GUI tests. No measurement test is skipped.
 - English user manual, architecture, export-format reference and synthetic-example
   generator.
+- Draft independent accuracy/repeatability validation protocol (no study results yet).
 - Byte-exact historical v0.243 source snapshot under `legacy/v0.243/` with recorded
   SHA-256 hashes.
 

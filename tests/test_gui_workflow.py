@@ -136,3 +136,73 @@ def test_ui_blocks_second_length_until_width_and_undo_unlocks(tmp_path) -> None:
         assert app.btn_calibrate.instate(["!disabled"])
     finally:
         root.destroy()
+
+
+def test_large_image_display_transform_and_new_image_reset(tmp_path) -> None:
+    """Click coordinates are mapped to original pixels when the image is downscaled."""
+
+    large_path = tmp_path / "large_synthetic.png"
+    Image.new("RGB", (2400, 1600), "white").save(large_path)
+    second_path = tmp_path / "second_synthetic.png"
+    Image.new("RGB", (400, 300), "white").save(second_path)
+
+    root = _new_root()
+    root.geometry("1100x720+80+80")
+    try:
+        app = MeasurementApp(root)
+        root.update()
+        with patch("mnimt.gui.filedialog.askopenfilename", return_value=str(large_path)):
+            app.open_image()
+        root.update()
+        assert app.display_scale < 1.0  # the 2400-px source is larger than the canvas
+
+        with patch("mnimt.gui.simpledialog.askfloat", return_value=25.0):
+            app.start_calibration()
+            _click(app, root, (200.0, 200.0))
+            _click(app, root, (700.0, 200.0))  # 500 source px = 25 mm => 20 px/mm
+        assert app.session is not None and app.session.calibration is not None
+        assert app.session.calibration.px_per_mm == pytest.approx(20.0)
+
+        app.length_range_var.set("25-45")
+        app.width_range_var.set("10-20")
+        app.start_length()
+        _click(app, root, (300.0, 300.0))
+        _click(app, root, (1100.0, 300.0))  # 800 source px => 40 mm
+        app.start_width()
+        _click(app, root, (500.0, 500.0))
+        _click(app, root, (500.0, 800.0))  # 300 source px => 15 mm
+
+        record = app.session.records[0]
+        assert record.length_px == pytest.approx(800.0)
+        assert record.length_mm == pytest.approx(40.0)
+        assert record.width_px == pytest.approx(300.0)
+        assert record.width_mm == pytest.approx(15.0)
+        assert record.flagged is False
+
+        # Declining the discard confirmation keeps the complete current session intact.
+        with (
+            patch("mnimt.gui.filedialog.askopenfilename", return_value=str(second_path)),
+            patch("mnimt.gui.messagebox.askyesno", return_value=False),
+        ):
+            app.open_image()
+        assert app.session.records == (record,)
+        assert app.session.calibration is not None
+
+        # Accepting starts a fresh image-scoped session with no inherited calibration.
+        with (
+            patch("mnimt.gui.filedialog.askopenfilename", return_value=str(second_path)),
+            patch("mnimt.gui.messagebox.askyesno", return_value=True),
+        ):
+            app.open_image()
+        root.update()
+        assert app.session is not None and app.session.image is not None
+        assert app.session.image.image_id == "second_synthetic.png"
+        assert app.session.calibration is None
+        assert app.session.records == ()
+        assert app.table.get_children() == ()
+        assert app.length_range_var.get() == ""
+        assert app.width_range_var.get() == ""
+        assert app.btn_length.instate(["disabled"])
+        assert app.btn_export.instate(["disabled"])
+    finally:
+        root.destroy()

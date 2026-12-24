@@ -33,6 +33,9 @@ archival work that remains.
   group mean; verified the 45-file lineage; and clarified that 25–45 mm cannot be a hard
   per-clove range for the final data. Raw records remain private and external
   reproducibility is not yet available; see `measurement-integrity.md`.
+- A draft independent-validation protocol, `validation-protocol.md`, specifying
+  blinding, reference traceability, sample-size rationale, bias/repeatability outcomes
+  and data handling. **It is a plan, not evidence that the study was performed.**
 
 ## Defects corrected relative to v0.243
 

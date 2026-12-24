@@ -160,3 +160,23 @@ def test_non_finite_measurements_cannot_reach_export(tmp_path) -> None:
     with pytest.raises(ValueError):
         session.add_length((0.0, 0.0), (math.nan, 0.0))
     assert session.records == ()
+
+
+def test_write_failure_cleans_temp_file_and_preserves_destination(
+    tmp_path, monkeypatch
+) -> None:
+    session = session_for_export(tmp_path)
+    session.add_length((0.0, 0.0), (150.0, 0.0))
+    session.add_width((0.0, 0.0), (0.0, 60.0))
+    destination = tmp_path / "existing.csv"
+    destination.write_bytes(b"previous-complete-export")
+
+    def fail_replace(self, target):
+        raise OSError("simulated disk failure during replacement")
+
+    monkeypatch.setattr("pathlib.Path.replace", fail_replace)
+    with pytest.raises(OSError, match="simulated disk failure"):
+        write_csv(session.records, destination)
+
+    assert destination.read_bytes() == b"previous-complete-export"
+    assert list(tmp_path.glob(f".{destination.name}.*.tmp")) == []

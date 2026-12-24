@@ -9,7 +9,6 @@ from __future__ import annotations
 
 import math
 import re
-from collections.abc import Iterable
 from dataclasses import dataclass
 
 Point = tuple[float, float]
@@ -162,20 +161,3 @@ def parse_range(text: str) -> PlausibleRange | None:
 
 def range_label(value: PlausibleRange | None) -> str:
     return "" if value is None else value.label()
-
-
-def iter_points(points: Iterable[Iterable[float]]) -> list[Point]:
-    """Normalise an iterable of two-number points into a list of float pairs."""
-
-    result: list[Point] = []
-    for point in points:
-        coords = tuple(point)
-        if len(coords) != 2:
-            raise ValueError("Each point must contain exactly two coordinates")
-        result.append(
-            (
-                _require_finite(coords[0], "x"),
-                _require_finite(coords[1], "y"),
-            )
-        )
-    return result
