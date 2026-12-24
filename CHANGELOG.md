@@ -52,7 +52,7 @@ This is a clean manual implementation, not a tag or archival release. It has no 
   `e16a90ea67a5ef4249eeda655356a5c8bd961d48baad276edbf39d3c7420a9ea`, with a
   matching `.sha256` file. `.zenodo.json` deposit metadata is prepared but not deposited.
 - `cffconvert` validated `CITATION.cff` against CFF 1.2.0. Source and wheel builds
-  completed (sdist 34,769 bytes; wheel 21,308 bytes) and both passed `twine check`.
+  completed and both passed `twine check`; their checksums accompany the draft release.
 
 ### Internal dataset audit — 24 December 2026
 

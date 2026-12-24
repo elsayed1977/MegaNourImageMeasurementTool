@@ -37,8 +37,9 @@ archival work that remains.
   MIT licence. **It is metadata preparation only; nothing has been deposited and no
   DOI exists.**
 - Distribution checks: `CITATION.cff` validates against schema 1.2.0 using cffconvert;
-  `python -m build` created `mnimt-0.244.0.tar.gz` (34,769 bytes) and
-  `mnimt-0.244.0-py3-none-any.whl` (21,308 bytes); both passed `twine check`.
+  `python -m build` created the sdist and wheel; both passed `twine check`.
+  Artifact-specific byte sizes and SHA-256 values are recorded with the release draft
+  rather than in source files (to avoid self-referential changes to package contents).
 - An **internal read-only audit of the author's local garlic dataset** (24 December
   2026). It reproduced the 5,133/5,311 counts, medians, proportions and the 22.34 mm
   group mean; verified the 45-file lineage; and clarified that 25–45 mm cannot be a hard
