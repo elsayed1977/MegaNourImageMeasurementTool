@@ -4,7 +4,7 @@ All notable changes to the public documentation of **Mega Nour Image Measurement
 are recorded here. Entries distinguish the legacy desktop baseline from the repository
 scaffold; they are not a claim that a downloadable release exists.
 
-## [Unreleased] — repository documentation correction (2026-12-22)
+## [Unreleased] — repository documentation correction and CI verification (2026-12-22; verified 2026-12-24)
 
 ### Changed
 
@@ -18,11 +18,16 @@ scaffold; they are not a claim that a downloadable release exists.
   exist.
 - Removed unsupported descriptive claims and classifiers from provisional packaging
   metadata.
+- Recorded GitHub Support's 2026-12-24 confirmation that the account-level billing lock
+  had been cleared. Workflow run `51180212198`, attempt 2, completed successfully for
+  the Ubuntu test, Windows test and repository metadata jobs.
 
 ### Clarified
 
-- No runtime application package, executable, GitHub Release, tag, CI success or DOI is
-  present. No automated measurement result should be attributed to v0.243.
+- No runtime application package, executable, GitHub Release, tag or DOI is present.
+  No automated measurement result should be attributed to v0.243.
+- A successful scaffold CI run does not mean that the missing measurement core or its
+  skipped scientific tests exist. The application source and tests remain outstanding.
 - The owner confirms ownership of the v0.243 desktop baseline and agrees to its release
   under the MIT License.
 

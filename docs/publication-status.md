@@ -1,6 +1,7 @@
 # Publication status and release gate
 
-**Status checked:** 22 December 2026  
+**Status checked:** 24 December 2026
+
 **Current status:** documentation scaffold only — **not DOI-ready**.
 
 This page records what can and cannot be claimed from the public repository at this
@@ -10,6 +11,10 @@ commit. It is meant to prevent another round of metadata getting ahead of the so
 
 - A public GitHub repository with documentation, licence, provisional citation metadata,
   packaging metadata, a CI definition and repository-level tests.
+- A working CI workflow for that scaffold. After GitHub Support cleared the account
+  billing lock, run `51180212198` attempt 2 completed successfully on 2026-12-24 for
+  Ubuntu Python 3.12, Windows Python 3.12 and the metadata job. This verifies only the
+  existing repository checks, not a measurement core.
 - A legacy **v0.243** Windows desktop build and its matching Python source on the
   author's machine. The owner confirms authorship/ownership and agrees to MIT licensing
   for that baseline.
@@ -20,8 +25,6 @@ commit. It is meant to prevent another round of metadata getting ahead of the so
 - No MNIMT application source package, no `mnimt` module, no entry point that runs.
 - No executable and no GitHub Release or tag.
 - No DOI or archival preservation record.
-- No successful CI run. Recent runs failed before any job started because of an
-  account-level billing lock; that must be resolved by the account owner.
 - No executable validation report, calibration experiment, user manual or release notes
   based on a completed v1.0 implementation.
 - No raw research data or reproducible analysis. Their absence is intentional for
@@ -75,7 +78,8 @@ A future archival release should satisfy all of the following, in order.
 4. **Tests become real.** Unit tests must exercise pixel distance, unit conversion,
    invalid scales, width pairing, per-image calibration and CSV export. A missing core
    must fail the suite rather than produce a skip that looks green. Pin the environment
-   and record a successful CI run after the account billing lock is resolved.
+   and retain a successful CI run. The 2026-12-24 rerun satisfies the workflow
+   execution check for the scaffold but does not satisfy this testing requirement.
 5. **Scientific claims are supported.** Document the calibration reference and
    procedure, independent accuracy/repeatability evidence and uncertainty. Reconcile
    and either substantiate or withdraw the 25–45 mm case-study numbers. Distinguish

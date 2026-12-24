@@ -1,6 +1,6 @@
 # Mega Nour Image Measurement Tool (MNIMT)
 
-> **Publication status — 22 December 2026**
+> **Publication status — 22 December 2026; CI verification updated 24 December 2026**
 >
 > **This repository is a documentation and metadata scaffold. It is not the released
 > application, it contains no runnable MNIMT source code or executable, and it has no
@@ -14,6 +14,12 @@ physical-plausibility validation, Excel export, a downloadable executable and a 
 None of those existed in the repository at the time of review. They are goals or claims
 from an internal working plan, not verified features of the software.
 
+**Verification update (24 December 2026):** GitHub Support confirmed that the
+account-level billing lock had been cleared. Workflow run `51180212198` was rerun as
+attempt 2 and all three jobs completed successfully (Ubuntu Python 3.12, Windows Python
+3.12, and repository metadata checks). This confirms that the scaffold workflow now
+executes; it does not mean the missing application or measurement-core tests exist.
+
 ---
 
 ## 1. What is in this repository now?
@@ -22,10 +28,10 @@ from an internal working plan, not verified features of the software.
 |---|---|---|
 | Documentation and licence | Yes | This README, a draft measurement-integrity note, contribution guidance, MIT licence |
 | Publication metadata | Provisional only | `CITATION.cff` and `pyproject.toml` now identify the v0.243 desktop baseline; no public package or release exists |
-| Runtime source package (for example `src/mnimt`) | **No** | `python -m mnimt` and the declared console entry point do not work |
+| Runtime source package (for example `src/mnimt`) | **No** | `python -m mnimt` does not work and no console entry point is declared |
 | Windows executable | **No** | No executable is tracked and no release asset exists |
 | Tests of the measurement core | **In the repository as placeholders only** | They are skipped when `mnimt.core` is absent; they do not verify the available desktop build |
-| Continuous-integration result | **Not established** | Recent workflow runs failed before any job started; see §6 |
+| Continuous-integration result | **Workflow executes** | Rerun attempt 2 of run `51180212198` succeeded on 2026-12-24 for Ubuntu, Windows and metadata jobs; see §6 |
 | Release, tag, or archived artifact | **No** | `main` has documentation/scaffold commits only |
 | DOI | **No** | See §5 |
 
@@ -135,11 +141,14 @@ is the whole measurement-core test module: it calls `pytest.importorskip("mnimt.
 and that module is absent, so none of its calibration, distance or plausibility tests
 ran. A green-looking local result therefore does not validate a measurement program.
 
-The CI workflow is defined in `.github/workflows/ci.yml`, but recent runs did not reach
-its steps. GitHub reported that the jobs were not started because of an account-level
-billing lock. That is an owner action outside the repository. Until it is resolved and
-a later run completes, do not rely on CI status as evidence that any software or test
-passed.
+The CI workflow in `.github/workflows/ci.yml` did not run for earlier attempts because
+GitHub reported an account-level billing lock. GitHub Support cleared that lock on
+24 December 2026. Run `51180212198` was then rerun as attempt 2: the metadata job and
+the Python 3.12 jobs on Ubuntu and Windows all completed successfully, with their setup,
+dependency-installation and test steps executed. This confirms the workflow works for
+the scaffold. The successful CI result still does not validate a measurement program:
+the measurement-core module is absent, its tests remain skipped, and the application
+source, release artifact and DOI are still missing.
 
 ---
 
