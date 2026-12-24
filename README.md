@@ -129,10 +129,19 @@ CI failures were caused by an account-level billing lock; GitHub Support cleared
 
 **What this does and does not mean.** Passing these tests shows that the implemented
 manual calculations and application workflow behave as specified on synthetic inputs.
-It is **not** an empirical calibration/accuracy validation, and it does not resolve the
-unverified numerical case in [`docs/measurement-integrity.md`](docs/measurement-integrity.md).
-That draft remains flagged **not for citation as evidence** until raw data are reconciled
-and an independent validation is documented.
+It is **not** an empirical calibration/accuracy validation, and it does not establish the
+physical accuracy of the historical measurements.
+
+An **internal read-only audit on 24 December 2026** recomputed the aggregate figures in
+[`docs/measurement-integrity.md`](docs/measurement-integrity.md) from the author's local
+files. It clarified that 22.34 mm is the mean of one group (V1A1G1; overall mean
+27.9720 mm) and showed that the proposed 25–45 mm interval cannot be a hard per-clove
+range for this compilation: 37.112% of final values are below 25 mm and 2.015% above
+45 mm. The audit also verified the internal data lineage and identified a 55-row L/W
+swap and a post-hoc reconstructed scale column. The raw data and full original
+pipeline are not public, so the note remains **not independently validated or for
+citation as proof of accuracy**; the re-measurement/selection protocol and range
+definition still require the author's scientific resolution.
 
 ---
 
@@ -145,8 +154,9 @@ and an independent validation is documented.
 - Accuracy, repeatability, observer agreement and measurement uncertainty must be
   established by an independent validation study; no empirical uncertainty value is
   claimed by this repository.
-- The legacy 25–45 mm versus 22.34 mm contradiction in the measurement-integrity note
-  awaits reconciliation with the underlying data.
+- The numeric aggregates were reproduced internally, but 25–45 mm is incompatible with
+  a hard range for the final data; the range definition and undocumented
+  re-measurement/selection protocol still need scientific resolution.
 - A DOI has not been assigned. No placeholder DOI should be used.
 
 See [`docs/publication-status.md`](docs/publication-status.md) for the release gate.

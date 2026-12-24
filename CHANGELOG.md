@@ -46,6 +46,23 @@ This is a clean manual implementation, not a tag or archival release. It has no 
   the development notes, but it has not been published as an official release asset.
   Independent accuracy validation and DOI remain outstanding.
 
+### Internal dataset audit — 24 December 2026
+
+- Re-read all 45 files through the available old export, later 19-column export,
+  NEWDATA2, AnalysisResults and final Fresh workbook; raw data were not copied or
+  modified. Reproduced the reported counts and descriptive statistics.
+- Clarified that 22.34 mm is the V1A1G1 group mean (n=345), not the overall mean
+  (27.9720 mm, n=5311). Only 60.874% of final lengths lie in [25,45] mm; 37.112% are
+  below 25 and 2.015% above 45, so 25–45 cannot be a hard per-clove range.
+- Traced Fresh exactly to a later re-measurement export: row counts changed in
+  39/45 files (net +178), and the analysis script swaps L/W labels in 55 rows (1.036%).
+- Found that `scale_px_per_mm` equals a mean of px/mm ratios of already-rounded
+  exported values (345 unique values in V1A1G1's 345 rows), so it is a post-hoc
+  derived estimate, not an original per-image calibration record.
+- Updated `docs/measurement-integrity.md` from "unverified numbers" to an internally
+  audited working note. It remains non-independent, externally unreproducible without
+  the private raw data, and not proof of physical measurement accuracy.
+
 ## [Unreleased] — repository documentation correction and CI verification (2026-12-22; verified 2026-12-24)
 
 ### Changed

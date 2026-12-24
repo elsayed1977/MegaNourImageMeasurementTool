@@ -28,6 +28,11 @@ archival work that remains.
 - A locally built, not-yet-published PyInstaller x64 candidate
   `MNIMT-v0.244.0-win64.exe` (34,204,739 bytes; SHA-256
   `ebabd62b8c316b919cafdc1a14a969e3a004272e94e2cd5b0d969da1e156eafd`).
+- An **internal read-only audit of the author's local garlic dataset** (24 December
+  2026). It reproduced the 5,133/5,311 counts, medians, proportions and the 22.34 mm
+  group mean; verified the 45-file lineage; and clarified that 25–45 mm cannot be a hard
+  per-clove range for the final data. Raw records remain private and external
+  reproducibility is not yet available; see `measurement-integrity.md`.
 
 ## Defects corrected relative to v0.243
 
@@ -57,9 +62,14 @@ archival work that remains.
 4. **Independent scientific validation.** Document reference traceability, calibration
    at the object plane, accuracy against an independent instrument, repeatability,
    observer agreement and uncertainty. No empirical accuracy figure is claimed yet.
-5. **Reconcile the scientific case note.** The 25–45 mm range, reported corrected mean
-   of 22.34 mm and 12.2% below 20 mm remain internally inconsistent. Reanalyse raw data
-   with reproducible scripts before citing those figures.
+5. **Resolve the audited data-provenance questions.** The internal audit reproduced the
+   aggregates and found that 22.34 mm is the V1A1G1 group mean while the overall mean
+   is 27.972 mm; 37.112% of final values are below 25 mm, so 25–45 mm cannot be a hard
+   per-clove range. It also identified 55 rows whose L/W labels were swapped by the
+   analysis and a per-row scale reconstructed from rounded exports rather than an
+   original calibration log. Document the re-measurement/selection protocol, justify or
+   remove the swap, relabel the derived scale, and reconcile the agronomic range before
+   citing the case as validated evidence.
 6. **Finalize version and metadata.** Set the actual release date, validate
    `CITATION.cff`, and ensure repository description/README describe only delivered
    features. No placeholder DOI.
@@ -78,6 +88,7 @@ archival work that remains.
 - [x] Candidate executable built locally and checksummed.
 - [ ] Candidate executable launch-tested and published as an official release asset.
 - [ ] Independent accuracy/repeatability validation documented.
+- [x] Internal read-only audit reproduced aggregate statistics and traced 45-file lineage.
 - [ ] Numerical inconsistency in legacy case note resolved or claim withdrawn.
 - [ ] Final documentation, version, release date and archival metadata verified.
 - [ ] DOI assigned and resolver checked; only then added to README/CFF/paper.
