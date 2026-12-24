@@ -19,13 +19,13 @@ archival work that remains.
   SHA-256/UTC provenance, CSV round-tripping, failed-export atomicity and the Tk workflow.
 - A byte-exact archival copy of the historical v0.243 shipped source under
   `legacy/v0.243/`, with its SHA-256 and the original executable's SHA-256 recorded.
-- A passing expanded GitHub Actions run on this implementation: `51657804475` on
-  `27eeadf` succeeded for all three jobs on 24 December 2026. Ubuntu Python 3.12
-  reported **`103 passed`**, no skips, and 88.69% total coverage. Hosted Windows
-  Python 3.12 reported `101 passed, 2 skipped` and 87.03% coverage; the two skips are
+- A passing expanded GitHub Actions run on this implementation: `51670469304` on
+  `a8733ba` succeeded for all three jobs on 24 December 2026. Ubuntu Python 3.12
+  reported **`104 passed`**, no skips, and 88.69% total coverage. Hosted Windows
+  Python 3.12 reported `103 passed, 1 skipped` and 87.47% coverage; the skip is
   GUI instantiation only because that runner's Python lacks usable Tcl/Tk `init.tcl`.
   Every measurement, session, export and CLI test ran on Windows. The local Windows
-  Python 3.14 run passed all 103 tests with 90.04% coverage (core/export 100%, session
+  Python 3.14 run passed all 104 tests with 90.04% coverage (core/export 100%, session
   97%, Tk presentation 81%). CI enforces the 85% coverage minimum and pins Pillow
   12.3.0 on both platforms.
 - **Packaging failure found and corrected (24 December 2026).** The rc1 *one-file*
@@ -71,11 +71,11 @@ archival work that remains.
 
 ## What remains before a DOI
 
-1. **Review and retain the passing CI.** `51657804475` passed all 103 tests on Ubuntu
-   Python 3.12 including GUI under Xvfb, and passed 101 of 103 on hosted Windows
-   Python 3.12 with only two GUI instantiations skipped for missing Tcl/Tk data. Lint
+1. **Review and retain the passing CI.** `51670469304` passed all 104 tests on Ubuntu
+   Python 3.12 including GUI under Xvfb, and passed 103 of 104 on hosted Windows
+   Python 3.12 with only one GUI instantiation skipped for missing Tcl/Tk data. Lint
    and metadata passed; the enforced 85% coverage floor was met (88.69% Ubuntu,
-   87.03% Windows). Local Windows 3.14 passed all 103 including GUI.
+   87.47% Windows). Local Windows 3.14 passed all 104 including GUI.
 2. **Decide what gets archived.** Recommended: archive exact v0.243 separately as a
    historical baseline, and release the corrected 0.244.0 only when the gate below is
    met. Do not call the corrected implementation v1.0.0 without its remaining validation.
@@ -109,8 +109,8 @@ archival work that remains.
 - [x] Historical source archived unchanged with matching checksum.
 - [x] Real core and workflow tests written; no measurement test is skipped.
 - [x] Local lint clean and complete local suite passes.
-- [x] GitHub Actions passes on Python 3.12: Ubuntu 103/103 including GUI; hosted
-  Windows 101 passed with only two GUI instantiations skipped for missing Tcl/Tk
+- [x] GitHub Actions passes on Python 3.12: Ubuntu 104/104 including GUI; hosted
+  Windows 103 passed with only one GUI instantiation skipped for missing Tcl/Tk
   runner data. All measurement/session/export/CLI tests pass on both.
 - [x] One-file rc1 failure reproduced before app startup; asset withdrawn from draft.
 - [x] Corrected one-folder portable ZIP built by checked-in script, extracted and

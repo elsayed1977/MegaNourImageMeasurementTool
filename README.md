@@ -118,14 +118,14 @@ ruff check .
 ```
 
 GitHub Actions runs the suite on Python 3.12 for Ubuntu (under Xvfb for the GUI tests)
-and Windows, plus repository metadata checks. The expanded suite now has **103 tests**.
-The local Windows Python 3.14 run and Ubuntu CI run `51657804475` on `27eeadf` both
-reported `103 passed` with no skips. On hosted Windows Python 3.12 the same run reported
-`101 passed, 2 skipped`: only GUI instantiation was skipped because that runner's
+and Windows, plus repository metadata checks. The expanded suite now has **104 tests**.
+The local Windows Python 3.14 run and Ubuntu CI run `51670469304` on `a8733ba` both
+reported `104 passed` with no skips. On hosted Windows Python 3.12 the same run reported
+`103 passed, 1 skipped`: only GUI instantiation was skipped because that runner's
 Python lacks usable Tcl/Tk (`init.tcl`); every measurement, session, export and CLI
 test ran and passed. Local total line coverage is **90.04%** (100% for `core.py` and
 `export.py`, 97% for `session.py`, 81% for Tk presentation); CI enforces an 85%
-minimum and reported 88.69% on Ubuntu and 87.03% on Windows. The runtime is pinned to
+minimum and reported 88.69% on Ubuntu and 87.47% on Windows. The runtime is pinned to
 Pillow 12.3.0 and installs that exact version on both CI platforms. Ruff is a blocking
 CI step. `CITATION.cff` validates against CFF schema 1.2.0 with `cffconvert`;
 `python -m build` produces the sdist and wheel and both pass `twine check`.

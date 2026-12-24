@@ -37,12 +37,12 @@ This is a clean manual implementation, not a tag or archival release. It has no 
 
 ### Verification
 
-- Local Windows run on Python 3.14: `103 passed`, including all Tk workflow tests,
+- Local Windows run on Python 3.14: `104 passed`, including all Tk workflow tests,
   with 90.04% total line coverage (100% core/export, 97% session, 81% GUI); Ruff clean.
-- GitHub Actions run `51657804475` on `27eeadf` passed Ubuntu Python 3.12, Windows
+- GitHub Actions run `51670469304` on `a8733ba` passed Ubuntu Python 3.12, Windows
   Python 3.12 and repository metadata jobs, with Pillow 12.3.0 pinned and the 85%
-  coverage gate enforced. Ubuntu: `103 passed`, 88.69% coverage. Hosted Windows:
-  `101 passed, 2 skipped`, 87.03% coverage — the skips are GUI instantiation only
+  coverage gate enforced. Ubuntu: `104 passed`, 88.69% coverage. Hosted Windows:
+  `103 passed, 1 skipped`, 87.47% coverage — the skip is GUI instantiation only
   because that hosted Python lacks usable Tcl/Tk `init.tcl`; all measurement tests ran.
 - Packaging repair after owner testing: the rc1 PyInstaller *one-file* candidate failed
   before any application code with “Could not create temporary directory!”. A debug
