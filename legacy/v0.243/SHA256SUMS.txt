@@ -1,0 +1,2 @@
+026e65bfaae417631eb925935fa8a3cef32337c2f9d2cfeb6c57d4a8a1d987d8 *ImageMeasurementToolv243.py
+0044086efb19752794afbd84c8d3fe578842a47836b405778180885abb9a9b94 *ImageMeasurementToolv243.exe (desktop archive, not tracked in Git)
