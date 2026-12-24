@@ -73,6 +73,18 @@ def test_zenodo_metadata_matches_release_identity() -> None:
     assert "not yet" in metadata["description"].lower() or "not been" in metadata["description"].lower()
 
 
+def test_windows_packaging_uses_verified_one_folder_layout() -> None:
+    """Guard against restoring the rc1 one-file build that failed before startup."""
+    script = (ROOT / "packaging" / "build_windows.ps1").read_text(encoding="utf-8")
+    assert '"--onedir"' in script
+    assert '"--onefile"' not in script
+    assert "Compress-Archive" in script
+    assert "PORTABLE_README.txt" in script
+    readme = (ROOT / "packaging" / "README.md").read_text(encoding="utf-8")
+    assert "Could not create temporary" in readme
+    assert "Extract the whole ZIP" in readme or "extract the whole ZIP" in readme
+
+
 def test_citation_has_orcid() -> None:
     """The primary author is identified by an ORCID."""
     citation = (ROOT / "CITATION.cff").read_text(encoding="utf-8")

@@ -16,15 +16,29 @@ powershell -ExecutionPolicy Bypass -File packaging\build_windows.ps1 -Python pyt
 ```
 
 The script reads `mnimt.__version__`, packages `packaging/mnimt_launcher.py` as a
-one-file windowed executable named `MNIMT-v<version>-win64.exe`, and writes its
-SHA-256 beside it. Intermediate files go under ignored `build/pyinstaller/`; output
-defaults to ignored `dist/`. Use `-OutputDirectory` to choose another location or
-`-NoClean` to reuse a cache.
+**one-folder** windowed executable named `MNIMT-v<version>-win64.exe`, and writes a
+portable `MNIMT-v<version>-win64-portable.zip` plus its SHA-256 beside it. The
+executable must stay next to its `_internal` directory; extract the whole ZIP before
+launching. Intermediate files go under ignored `build/pyinstaller/`; output defaults to
+ignored `dist/`. Use `-OutputDirectory` to choose another location or `-NoClean` to
+reuse a cache.
+
+**Why one-folder, not one-file:** the earlier 0.244.0-rc1 one-file attempt failed on the
+owner's Windows machine with PyInstaller's dialog “Could not create temporary
+directory!”. Its bootloader tried to create a `_MEI…` directory in `%TEMP%` before any
+application code ran. A debug bootloader reproduced the failure in 0.1 s. The
+one-folder build was verified to return `0.244.0` for `--version` and to open a
+responsive Tk window titled `Mega Nour Image Measurement Tool 0.244.0`, without any
+`_MEI` extraction directory. Do not restore `--onefile` without testing on a clean
+Windows user profile and investigating the bootloader extraction failure.
 
 The candidate is **not code-signed**. Windows SmartScreen/Defender may require an
 explicit user decision before launch; automated agents must not bypass that prompt.
-After build, manually verify at least: startup, opening a synthetic image, calibration,
-length then width, undo, export CSV and clean exit.
+After build, verify at least: extraction of the full ZIP, startup, opening a synthetic
+image, calibration, length then width, undo, export CSV and clean exit. A local
+desktop launch by the author is still needed for the complete workflow; the automated
+packaging check covered `--version`, window creation/title/responsiveness and clean
+close.
 
 For a final public release, archive the source at an identified commit with the
 executable checksum, confirm the tagged build was manually smoke-tested, and only then

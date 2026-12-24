@@ -183,7 +183,7 @@ See [`docs/publication-status.md`](docs/publication-status.md) for the release g
 | `legacy/v0.243/` | Byte-exact historical source snapshot and hashes |
 | `docs/` | User manual, export format, architecture, validation protocol, release status, internally audited integrity note |
 | `examples/` | How to generate a non-research synthetic check image |
-| `packaging/` | Reproducible PyInstaller Windows build script and launcher (unsigned candidate) |
+| `packaging/` | Reproducible one-folder PyInstaller Windows portable ZIP, launcher and extracted-use instructions (unsigned candidate) |
 | `.zenodo.json` | Prepared Zenodo deposit metadata; no DOI exists until an archive is actually created |
 
 ## Citation and licence

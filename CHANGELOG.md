@@ -44,13 +44,16 @@ This is a clean manual implementation, not a tag or archival release. It has no 
   coverage gate enforced. Ubuntu: `103 passed`, 88.69% coverage. Hosted Windows:
   `101 passed, 2 skipped`, 87.03% coverage — the skips are GUI instantiation only
   because that hosted Python lacks usable Tcl/Tk `init.tcl`; all measurement tests ran.
-- A local PyInstaller candidate executable was produced and its SHA-256 recorded in
-  the development notes, but it has not been published as an official release asset.
-  Independent accuracy validation and DOI remain outstanding.
-- Reproducible build script `packaging/build_windows.ps1` was executed successfully.
-  Its rebuilt candidate is 34,205,722 bytes, SHA-256
-  `e16a90ea67a5ef4249eeda655356a5c8bd961d48baad276edbf39d3c7420a9ea`, with a
-  matching `.sha256` file. `.zenodo.json` deposit metadata is prepared but not deposited.
+- Packaging repair after owner testing: the rc1 PyInstaller *one-file* candidate failed
+  before any application code with “Could not create temporary directory!”. A debug
+  bootloader reproduced the `_MEI…` creation failure in 0.1 s. The rc1 binary was
+  withdrawn from the draft release. `packaging/build_windows.ps1` now builds a
+  **one-folder** windowed bundle packaged as `MNIMT-v0.244.0-win64-portable.zip`.
+  The ZIP was extracted to a fresh folder; `--version` returned `0.244.0`, the real Tk
+  window opened with the expected title, stayed responsive and closed gracefully, and no
+  `_MEI` directory was created. The full mouse-driven workflow in the packaged build
+  still awaits owner verification. Not an official release; independent accuracy
+  validation and DOI remain outstanding. `.zenodo.json` is prepared, not deposited.
 - `cffconvert` validated `CITATION.cff` against CFF 1.2.0. Source and wheel builds
   completed and both passed `twine check`; their checksums accompany the draft release.
 

@@ -28,11 +28,18 @@ archival work that remains.
   Python 3.14 run passed all 103 tests with 90.04% coverage (core/export 100%, session
   97%, Tk presentation 81%). CI enforces the 85% coverage minimum and pins Pillow
   12.3.0 on both platforms.
-- Reproducible local build files under `packaging/`: the checked-in PowerShell script
-  was executed successfully and produced the not-yet-official candidate
-  `MNIMT-v0.244.0-win64.exe` (34,205,722 bytes; SHA-256
-  `e16a90ea67a5ef4249eeda655356a5c8bd961d48baad276edbf39d3c7420a9ea`) plus a matching
-  `.sha256` file.
+- **Packaging failure found and corrected (24 December 2026).** The rc1 *one-file*
+  candidate built by the earlier script was tried by the owner and showed PyInstaller's
+  dialog “Could not create temporary directory!” before any application code ran. A
+  console bootloader-debug build reproduced the failure in 0.1 s while creating the
+  `_MEI…` directory under `%TEMP%`. The failed rc1 asset is withdrawn from the draft
+  release. `packaging/build_windows.ps1` now produces a **one-folder portable bundle**
+  (`_internal` beside the executable) in a ZIP and does not perform one-file extraction
+  at startup. The extracted ZIP was verified by the author's agent: `--version` returned
+  `0.244.0`; a real window opened with title `Mega Nour Image Measurement Tool 0.244.0`,
+  was responsive and closed gracefully; no `_MEI` directory was created. Full packaged
+  mouse-driven workflow and owner acceptance remain pending. The corrected candidate is
+  `0.244.0-rc2`, still a private draft, with artifact hashes recorded there.
 - Prepared `.zenodo.json` deposit metadata aligned with the version, author ORCID and
   MIT licence. **It is metadata preparation only; nothing has been deposited and no
   DOI exists.**
@@ -72,10 +79,12 @@ archival work that remains.
 2. **Decide what gets archived.** Recommended: archive exact v0.243 separately as a
    historical baseline, and release the corrected 0.244.0 only when the gate below is
    met. Do not call the corrected implementation v1.0.0 without its remaining validation.
-3. **Verify the candidate executable interactively and publish it officially.** The
-   local candidate was built from the corrected package, but automatic launch was
-   stopped by a Windows SmartScreen decision that only the user can make. It is not an
-   official release asset yet; no claim is made here that its GUI was launch-tested.
+3. **Verify the corrected one-folder candidate and publish it officially.** rc1 failed
+   before startup in PyInstaller's one-file temp extraction. The rc2 one-folder portable
+   ZIP passed extracted `--version` and real window startup/responsiveness/graceful-close
+   checks, with no `_MEI` extraction. The owner must still extract and try the full
+   workflow and accept any Windows SmartScreen decision. The draft is not an official
+   release and there is no DOI.
 4. **Independent scientific validation.** Document reference traceability, calibration
    at the object plane, accuracy against an independent instrument, repeatability,
    observer agreement and uncertainty. No empirical accuracy figure is claimed yet.
@@ -103,8 +112,11 @@ archival work that remains.
 - [x] GitHub Actions passes on Python 3.12: Ubuntu 103/103 including GUI; hosted
   Windows 101 passed with only two GUI instantiations skipped for missing Tcl/Tk
   runner data. All measurement/session/export/CLI tests pass on both.
-- [x] Candidate executable built locally by the checked-in script and checksummed.
-- [ ] Candidate executable launch-tested and published as an official release asset.
+- [x] One-file rc1 failure reproduced before app startup; asset withdrawn from draft.
+- [x] Corrected one-folder portable ZIP built by checked-in script, extracted and
+  startup-tested: version output, real titled responsive window, graceful close,
+  no `_MEI` extraction.
+- [ ] Full packaged mouse-driven workflow verified by owner and official release published.
 - [ ] Independent accuracy/repeatability validation documented.
 - [x] Internal read-only audit reproduced aggregate statistics and traced 45-file lineage.
 - [x] Runtime pinned (Pillow 12.3.0) and CI coverage floor 85% enforced and met.

@@ -24,7 +24,7 @@ $spec = Join-Path $repoRoot "build\pyinstaller\spec"
 $entry = Join-Path $PSScriptRoot "mnimt_launcher.py"
 
 $arguments = @(
-    "-B", "-m", "PyInstaller", "--noconfirm", "--onefile", "--windowed",
+    "-B", "-m", "PyInstaller", "--noconfirm", "--onedir", "--windowed",
     "--name", $name, "--distpath", $OutputDirectory, "--workpath", $work,
     "--specpath", $spec, "--paths", $src, "--collect-submodules", "mnimt",
     "--collect-all", "PIL"
@@ -39,17 +39,39 @@ if ($LASTEXITCODE -ne 0) {
     throw "PyInstaller failed with exit code $LASTEXITCODE"
 }
 
-$exePath = Join-Path $OutputDirectory "$name.exe"
+$folderPath = Join-Path $OutputDirectory $name
+$exePath = Join-Path $folderPath "$name.exe"
 if (-not (Test-Path -LiteralPath $exePath -PathType Leaf)) {
     throw "Expected executable was not produced: $exePath"
 }
+Copy-Item -LiteralPath (Join-Path $PSScriptRoot "PORTABLE_README.txt") `
+    -Destination (Join-Path $folderPath "README_FIRST.txt") -Force
 $hash = (Get-FileHash -LiteralPath $exePath -Algorithm SHA256).Hash.ToLowerInvariant()
-$sumPath = "$exePath.sha256"
-Set-Content -LiteralPath $sumPath -Value "$hash *$name.exe" -Encoding ascii
+Set-Content -LiteralPath (Join-Path $folderPath "SHA256SUMS.txt") `
+    -Value "$hash *$name.exe" -Encoding ascii
+
+# Publish a single portable archive. The complete folder must be extracted before
+# running; the executable needs its adjacent _internal directory.
+$zipName = "$name-portable.zip"
+$zipPath = Join-Path $OutputDirectory $zipName
+Compress-Archive -LiteralPath $folderPath -DestinationPath $zipPath -CompressionLevel Optimal -Force
+if (-not (Test-Path -LiteralPath $zipPath -PathType Leaf)) {
+    throw "Expected portable archive was not produced: $zipPath"
+}
+$zipHash = (Get-FileHash -LiteralPath $zipPath -Algorithm SHA256).Hash.ToLowerInvariant()
+$zipSumPath = "$zipPath.sha256"
+Set-Content -LiteralPath $zipSumPath -Value "$zipHash *$zipName" -Encoding ascii
+$files = Get-ChildItem -LiteralPath $folderPath -Recurse -File
+$totalBytes = ($files | Measure-Object Length -Sum).Sum
 
 [pscustomobject]@{
     Executable = $exePath
     Bytes = (Get-Item -LiteralPath $exePath).Length
     SHA256 = $hash
-    ChecksumFile = $sumPath
+    BundleFiles = $files.Count
+    BundleBytes = $totalBytes
+    PortableZip = $zipPath
+    ZipBytes = (Get-Item -LiteralPath $zipPath).Length
+    ZipSHA256 = $zipHash
+    ChecksumFile = $zipSumPath
 } | Format-List
