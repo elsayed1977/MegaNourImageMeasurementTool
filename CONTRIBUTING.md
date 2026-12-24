@@ -1,51 +1,58 @@
 # Contributing to Mega Nour Image Measurement Tool
 
-Thank you for helping improve the accuracy of this project's public record.
+The corrected 0.244.0 implementation contains real measurement code, tests and a manual
+Tk interface. Contributions that improve correctness, reproducibility or documentation
+are welcome through GitHub Issues and pull requests.
 
-## Current phase: documentation and metadata only
+## Development setup
 
-The public repository is a scaffold. It does **not** yet contain the MNIMT application
-source package or a downloadable executable, and the legacy v0.243 desktop baseline is
-not yet archived here. Contributions that correct factual inaccuracies, broken links,
-citation metadata or the release checklist are welcome through GitHub Issues and pull
-requests during this phase.
+```bash
+git clone https://github.com/elsayed1977/MegaNourImageMeasurementTool.git
+cd MegaNourImageMeasurementTool
+python -m venv .venv
+# Windows:
+.venv\Scripts\activate
+python -m pip install -e ".[dev]"
+pytest -q
+ruff check .
+```
 
-There is currently no development setup for an application because no application
-package is present. `python -m mnimt`, `pip install -r requirements.txt` followed by
-running the tool, and the CI badge are not working routes to the software. Do not submit
-a pull request that presents metadata-only tests as validation of a measurement core.
+On headless Linux the GUI test needs `xvfb-run -a pytest -q`. CI uses Python 3.12.
 
-## Issues that are useful now
+## What to contribute
 
-- A statement in the documentation that is not supported by the artifact.
-- A broken link or a referenced file that does not exist.
-- Missing disclosure of a limitation or defect in v0.243.
-- A reproducible method or result that would substantiate a measurement-integrity claim.
-- Corrections to author identifiers, licence metadata or archiving instructions.
+- Bug reports with the exact version, operating system, Python version, reproduction
+  steps and expected/observed behaviour.
+- Tests for measurement, calibration, session-state, export or GUI workflow changes.
+- Corrections to scientific documentation with verifiable evidence.
+- Accessibility and usability improvements that preserve the measurement invariants.
 
-Please include the page and sentence, what you observed and, where applicable, a
-reproducible example. A synthetic or non-confidential example is sufficient.
+## Non-negotiable measurement integrity rules
 
-## Do not upload research data
+1. Never silently substitute pixel values for a missing/invalid physical calibration.
+2. Never round values used for research export; display rounding belongs only to the UI.
+3. Calibration and plausibility ranges take effect before measurement; do not let a
+   single exported record mix those settings without explicit versioned representation.
+4. Keep length-to-width pairing unambiguous. Never attach a width to the wrong row.
+5. Do not weaken a failing test or reintroduce unconditional `importorskip` to make CI
+   look green. A missing required module should fail.
+6. Preserve provenance: do not drop SHA-256, timestamp, version, calibration or range
+   fields from exported records without a versioned format decision.
+7. Flagging is screening only; do not market it as accuracy validation.
 
-Never attach unpublished measurement spreadsheets, identifiable laboratory records,
-specimen images that are not cleared for release, credentials or other personal data to
-an Issue or pull request. Do not paste private local paths or account details.
+## Pull request checklist
 
-## Reporting a measurement-integrity concern
+- [ ] Focused change with tests covering behaviour.
+- [ ] `pytest -q` and `ruff check .` pass locally.
+- [ ] No real research data, private specimen images, credentials or personal data added.
+- [ ] Documentation updated for user-visible or export-format changes.
+- [ ] Legacy file under `legacy/v0.243/` remains byte-exact; never edit it as a fix.
+- [ ] Claims match implemented and verified capabilities; no invented DOI or validation.
 
-Correctness concerns about calibration, unit conversion, exported values, image
-identity or claimed validation are important. Open an Issue describing the concern and
-the evidence available for checking it. Please do not label an unverified allegation as
-a confirmed defect; distinguish static inspection, runtime reproduction and speculation.
+## Reporting integrity concerns
 
-## When source code is contributed later
-
-Source will be reviewed only once it is actually included in the repository. At that
-stage contributions should include tests for behavioural changes, disclose changes to
-calibration or unit arithmetic, avoid committing research data, and follow the licence.
-The current tests under `tests/` are scaffold checks; the measurement-core module is
-skipped because `mnimt.core` is absent.
+Describe whether the finding is from static review, a reproducible runtime test or
+hypothesis. Never attach confidential/unpublished data; a synthetic example is preferred.
 
 ## Licence of contributions
 

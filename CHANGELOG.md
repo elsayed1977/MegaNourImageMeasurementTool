@@ -1,8 +1,45 @@
 # Changelog
 
-All notable changes to the public documentation of **Mega Nour Image Measurement Tool**
-are recorded here. Entries distinguish the legacy desktop baseline from the repository
-scaffold; they are not a claim that a downloadable release exists.
+All notable changes to **Mega Nour Image Measurement Tool** are recorded here. Entries
+distinguish the historical desktop baseline, repository documentation and corrected
+implementation; an entry is not a claim that a downloadable release exists.
+
+## [0.244.0] — corrected development candidate (24 December 2026; not yet released)
+
+This is a clean manual implementation, not a tag or archival release. It has no DOI.
+
+### Added
+
+- Pure `mnimt.core`: validated Euclidean distance, px→mm conversion, calibration value
+  objects and optional range-based plausibility flags.
+- Image-scoped `MeasurementSession` with SHA-256 identity, UTC timestamps, software
+  version and immutable full-precision records.
+- Corrected manual Tk desktop workflow in `mnimt.gui`, launched through
+  `python -m mnimt` or the `mnimt` console entry point.
+- Deterministic CSV export with explicit provenance columns, full-precision values and
+  atomic replacement that leaves an existing file untouched on failure.
+- Real unit, workflow, export and GUI tests. No measurement test is skipped.
+- English user manual, architecture, export-format reference and synthetic-example
+  generator.
+- Byte-exact historical v0.243 source snapshot under `legacy/v0.243/` with recorded
+  SHA-256 hashes.
+
+### Fixed (relative to the audited v0.243 baseline)
+
+- Replaced broken clear-measurements path with a fresh per-image session lifecycle.
+- Reset calibration and ranges on image change; require explicit positive calibration
+  and never silently fall back to pixels.
+- Enforced one width for each completed length and blocked a second length until then.
+- Locked calibration/ranges while records exist; undo now has deterministic state.
+- Exported full-precision model values rather than rounded table text.
+- Removed the nonfunctional automatic-detection route from the corrected interface.
+
+### Verification
+
+- Local Windows run on Python 3.14: all core, session, export and Tk workflow tests pass;
+  Ruff reports no issues.
+- GitHub Actions on Python 3.12 and an official executable build remain to be verified
+  for this candidate. Independent accuracy validation and DOI are also outstanding.
 
 ## [Unreleased] — repository documentation correction and CI verification (2026-12-22; verified 2026-12-24)
 

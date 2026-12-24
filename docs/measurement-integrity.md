@@ -11,6 +11,12 @@
 > inconsistent (see §2). Do not use this page as proof of an accuracy claim, as a
 > validated result, or as evidence that the tool itself detected the problem.
 
+> **Implementation note (24 December 2026):** the corrected 0.244.0 candidate
+> implements optional, dimension-specific range flags as a screening aid, recorded in
+> each export row. This does **not** validate the numerical narrative below and does not
+> turn the range check into proof of accuracy. The 25–45 mm versus 22.34 mm
+> inconsistency remains unresolved until the raw data and analysis are audited.
+
 ## 1. Purpose
 
 The working note argues for separating raw pixel observations from calibrated physical

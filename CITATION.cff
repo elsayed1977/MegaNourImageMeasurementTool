@@ -1,30 +1,31 @@
 cff-version: 1.2.0
 message: >-
-  Provisional metadata for the legacy v0.243 desktop baseline. No public archival
-  release and no DOI have been assigned yet. Do not treat this file as a citation
-  for a released v1.0.0 or for a DOI-bearing artifact.
-title: "Mega Nour Image Measurement Tool (MNIMT), v0.243 desktop baseline"
+  Development metadata for MNIMT 0.244.0. This corrected research implementation
+  has not yet been assigned a public archival release or a DOI. Cite the repository
+  URL for now and do not invent or cite a DOI until one is added after archiving.
+title: "Mega Nour Image Measurement Tool (MNIMT): an offline desktop tool for manual calibrated two-point image measurement with recorded provenance"
 type: software
-version: 0.243.0
+version: 0.244.0
 license: MIT
 url: "https://github.com/elsayed1977/MegaNourImageMeasurementTool"
 repository-code: "https://github.com/elsayed1977/MegaNourImageMeasurementTool"
 abstract: >-
-  Legacy Windows desktop application for manual, operator-guided linear measurement
-  of objects in digital images. The operator loads an image, sets a pixel scale from
-  a known reference, draws two endpoints for length and width, and exports CSV.
-  Version 0.243 is English-only, measures manually, and exports CSV only. Automated
-  detection, image fingerprints, timestamps, software-version provenance, physical
-  plausibility checks, flagged-value columns, Excel export and Arabic/right-to-left
-  interface are not implemented in this version. This GitHub repository currently
-  contains documentation and metadata only; the v0.243 executable and matching source
-  are not yet archived here, the repository is not a released v1.0.0, and no DOI has
-  been assigned.
+  Offline desktop application for manual two-point measurement in images.
+  The operator opens an image, calibrates its pixel-to-millimetre scale from a
+  known reference, records a length and then a width, and exports complete records
+  as CSV. Each record carries a SHA-256 image fingerprint, UTC timestamp, software
+  version, calibration and raw full-precision values. Optional user-declared
+  plausibility ranges flag out-of-range dimensions as a screening aid; they do not
+  prove measurement accuracy. Calibration is isolated per image and must be positive.
+  The release is English-only and manual; automatic detection is not included.
+  No independent accuracy or repeatability validation is claimed here.
 keywords:
   - image analysis
   - dimensional measurement
   - manual measurement
   - calibration
+  - measurement provenance
+  - plausibility checks
   - agricultural engineering
   - research software
 authors:

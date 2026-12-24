@@ -1,29 +1,27 @@
 # Documentation index
 
-The project is currently at the documentation-scaffold stage. Only the documents below
-exist. References to a full user manual, architecture guide, detection guide, export
-specification or separate Arabic manual have been removed because those files were never
-written and the features they would describe were not implemented in v0.243.
+MNIMT **0.244.0** is a corrected development candidate with a real, tested manual
+measurement implementation. It is not yet a DOI-bearing archival release.
 
-| Document | Audience | Language | Status |
-|---|---|---|---|
-| [`../README.md`](../README.md) | Researchers, reviewers, users | English | Corrected 2026-12-22: repository and v0.243 limitations disclosed |
-| [`publication-status.md`](publication-status.md) | Authors, reviewers, maintainers | English | Release gate; repository not DOI-ready |
-| [`measurement-integrity.md`](measurement-integrity.md) | Researchers, reviewers | English | **Unverified draft — not for citation as evidence** |
-| [`../CHANGELOG.md`](../CHANGELOG.md) | All readers | English | Corrected history and known defects |
-| [`../CONTRIBUTING.md`](../CONTRIBUTING.md) | Contributors | English | Applicable to the documentation phase |
-| [`../CITATION.cff`](../CITATION.cff) | Citation tools | English | Provisional v0.243 metadata; **no DOI, no released artifact** |
+| Document | Audience | Status |
+|---|---|---|
+| [`../README.md`](../README.md) | All readers | Current overview, install, workflow, limitations |
+| [`user-manual-en.md`](user-manual-en.md) | Operators | Manual workflow, calibration, screening, export |
+| [`architecture.md`](architecture.md) | Developers, reviewers | Module responsibilities and enforced invariants |
+| [`export-format.md`](export-format.md) | Data users, statisticians | Complete CSV data dictionary and semantics |
+| [`publication-status.md`](publication-status.md) | Authors, reviewers | What is complete and what remains before DOI |
+| [`measurement-integrity.md`](measurement-integrity.md) | Researchers, reviewers | **Unverified draft — not for citation as evidence** |
+| [`../CHANGELOG.md`](../CHANGELOG.md) | All readers | Version history and defects corrected |
+| [`../CITATION.cff`](../CITATION.cff) | Citation tools | Development metadata for 0.244.0; no DOI |
 
-## What is not documented here
+## Documents deliberately not claimed
 
-- There is no reference manual for a v1.0 interface because that implementation is not
-  present.
-- There is no validated architecture or export-format specification for unimplemented
-  features. The earlier "preliminary export specification" described planned provenance
-  and flag columns that v0.243 does not export.
-- The earlier claim of a separate technical note is not resolvable from this repository;
-  no citation or DOI for it is available here.
+- No Arabic user manual: the 0.244.0 interface is English-only.
+- No automatic-detection guide: that capability is removed from the corrected workflow.
+- No Excel export guide: export is CSV only.
+- No validated accuracy report yet: an independent study must be performed and documented
+  separately before making accuracy claims.
 
-Actual v0.243 capabilities and defects, where static review could establish them, are
-summarised in the root README and CHANGELOG. Those summaries are not a substitute for
-runtime validation with the desktop artifact.
+The former preliminary export specification described provenance and flag columns that
+did not exist in v0.243. The actual corrected schema is now documented in
+[`export-format.md`](export-format.md).

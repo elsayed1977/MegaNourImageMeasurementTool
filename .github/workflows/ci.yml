@@ -43,13 +43,17 @@ jobs:
           pip install -r requirements.txt
           pip install pytest pytest-cov
 
-      - name: Lint (non-blocking)
-        continue-on-error: true
+      - name: Lint
         run: |
           pip install ruff
           ruff check .
 
-      - name: Run test suite
+      - name: Run test suite (Linux with virtual display)
+        if: runner.os == 'Linux'
+        run: xvfb-run -a pytest -q --cov --cov-report=term-missing
+
+      - name: Run test suite (Windows)
+        if: runner.os == 'Windows'
         run: pytest -q --cov --cov-report=term-missing
 
   metadata:

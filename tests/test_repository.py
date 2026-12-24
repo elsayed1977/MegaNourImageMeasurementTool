@@ -1,14 +1,13 @@
-# ═══ (2026-10-04) اختبارات ثوابت المستودع — تنجح من اليوم الأول ═══
 """Repository-invariant tests.
 
 These tests check properties of the repository itself — presence of files, consistency
-of the provisional version and the absence of committed research data. They are not
-tests of the measurement software and a passing result here does not imply that a
-measurement core exists or works.
+of the declared version, the unmodified legacy snapshot and the absence of committed
+research data. Behavioural measurement tests live in the other test modules.
 """
 
 from __future__ import annotations
 
+import hashlib
 import re
 from pathlib import Path
 
@@ -103,3 +102,18 @@ def test_ci_workflow_present() -> None:
     wf = ROOT / ".github" / "workflows" / "ci.yml"
     assert wf.is_file(), "missing .github/workflows/ci.yml"
     assert "pytest" in wf.read_text(encoding="utf-8")
+
+
+def test_legacy_v0243_snapshot_is_byte_exact() -> None:
+    """The historical source is preserved as provenance, not edited in place."""
+    snapshot = ROOT / "legacy" / "v0.243" / "ImageMeasurementToolv243.py"
+    digest = hashlib.sha256(snapshot.read_bytes()).hexdigest()
+    assert digest == "026e65bfaae417631eb925935fa8a3cef32337c2f9d2cfeb6c57d4a8a1d987d8"
+
+
+def test_runtime_package_and_console_entry_are_declared() -> None:
+    package = ROOT / "src" / "mnimt"
+    for name in ("__init__.py", "__main__.py", "core.py", "session.py", "export.py", "gui.py"):
+        assert (package / name).is_file(), f"missing runtime module: {name}"
+    pyproject = (ROOT / "pyproject.toml").read_text(encoding="utf-8")
+    assert 'mnimt = "mnimt.__main__:main"' in pyproject
