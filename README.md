@@ -4,10 +4,12 @@
 and optional plausibility flags — for agricultural, materials and other image-based
 research.**
 
-> **Release status (24 December 2026):** 0.244.0 is a corrected development candidate.
-> It has **no DOI, no GitHub Release and no official executable asset yet**, and it has
-> not undergone an independent accuracy study. The original v0.243 desktop baseline is
-> preserved separately under [`legacy/v0.243/`](legacy/v0.243/README.md) with its
+> **Release status (24 December 2026):** `v0.244.0-rc2` is a **public pre-release
+> validation candidate** on [GitHub Releases](https://github.com/elsayed1977/MegaNourImageMeasurementTool/releases/tag/v0.244.0-rc2).
+> Its supported binary asset is the portable one-folder ZIP; extract the entire archive
+> before running. It has **no DOI yet** and has not undergone an independent accuracy
+> study. It is not a claim of validated accuracy. The original v0.243 desktop baseline
+> is preserved separately under [`legacy/v0.243/`](legacy/v0.243/README.md) with its
 > original SHA-256 hash.
 
 ---
@@ -184,15 +186,15 @@ See [`docs/publication-status.md`](docs/publication-status.md) for the release g
 | `docs/` | User manual, export format, architecture, validation protocol, release status, internally audited integrity note |
 | `examples/` | How to generate a non-research synthetic check image |
 | `packaging/` | Reproducible one-folder PyInstaller Windows portable ZIP, launcher and extracted-use instructions (unsigned candidate) |
-| `.zenodo.json` | Prepared Zenodo deposit metadata; no DOI exists until an archive is actually created |
+| `.zenodo.json` | Prepared Zenodo deposit metadata; the public GitHub pre-release does not itself create a DOI |
 
 ## Citation and licence
 
-No DOI exists yet. Provisional development metadata are in
-[`CITATION.cff`](CITATION.cff); the repository URL may be cited for the time being, but
-do not represent it as a released archived version. After a tagged archival release a
-real version-specific DOI and concept DOI will be added. `.zenodo.json` prepares the
-deposit metadata but does not itself create or imply a DOI.
+No DOI exists yet. Metadata for the public `v0.244.0-rc2` pre-release is in
+[`CITATION.cff`](CITATION.cff); cite the repository/release URL for the time being, but
+do not represent the candidate as an archived validated version. If an authentic archive
+record is created, its real version-specific DOI and concept DOI will be added.
+`.zenodo.json` prepares deposit metadata but does not itself create or imply a DOI.
 
 The code and the v0.243 baseline are released under the **MIT License**; see
 [`LICENSE`](LICENSE).

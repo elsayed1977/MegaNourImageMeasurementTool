@@ -4,7 +4,7 @@ All notable changes to **Mega Nour Image Measurement Tool** are recorded here. E
 distinguish the historical desktop baseline, repository documentation and corrected
 implementation; an entry is not a claim that a downloadable release exists.
 
-## [0.244.0] — corrected development candidate (24 December 2026; not yet released)
+## [0.244.0] — corrected research candidate (24 December 2026; public pre-release `v0.244.0-rc2`)
 
 This is a clean manual implementation, not a tag or archival release. It has no DOI.
 
@@ -47,7 +47,7 @@ This is a clean manual implementation, not a tag or archival release. It has no 
 - Packaging repair after owner testing: the rc1 PyInstaller *one-file* candidate failed
   before any application code with “Could not create temporary directory!”. A debug
   bootloader reproduced the `_MEI…` creation failure in 0.1 s. The rc1 binary was
-  withdrawn from the draft release. `packaging/build_windows.ps1` now builds a
+  withdrawn before publication. `packaging/build_windows.ps1` now builds a
   **one-folder** windowed bundle packaged as `MNIMT-v0.244.0-win64-portable.zip`.
   The ZIP was extracted to a fresh folder; `--version` returned `0.244.0`, the real Tk
   window opened with the expected title, stayed responsive and closed gracefully, and no
@@ -55,7 +55,9 @@ This is a clean manual implementation, not a tag or archival release. It has no 
   still awaits owner verification. Not an official release; independent accuracy
   validation and DOI remain outstanding. `.zenodo.json` is prepared, not deposited.
 - `cffconvert` validated `CITATION.cff` against CFF 1.2.0. Source and wheel builds
-  completed and both passed `twine check`; their checksums accompany the draft release.
+  completed and both passed `twine check`; their checksums accompany the public
+  `v0.244.0-rc2` pre-release. This remains a validation candidate, not a claim of
+  accuracy; no DOI has been assigned.
 
 ### Internal dataset audit — 24 December 2026
 

@@ -2,8 +2,9 @@
 
 **Status checked:** 24 December 2026
 
-**Current status:** corrected implementation **0.244.0 development candidate**; not yet
-archived, not yet released, **no DOI**.
+**Current status:** corrected implementation published as **`v0.244.0-rc2` public
+pre-release validation candidate** on GitHub Releases. It is **not stable/independently
+validated**; it is not yet DOI-archived and **no DOI exists**.
 
 This page separates implemented and tested capabilities from the validation and
 archival work that remains.
@@ -32,21 +33,23 @@ archival work that remains.
   candidate built by the earlier script was tried by the owner and showed PyInstaller's
   dialog “Could not create temporary directory!” before any application code ran. A
   console bootloader-debug build reproduced the failure in 0.1 s while creating the
-  `_MEI…` directory under `%TEMP%`. The failed rc1 asset is withdrawn from the draft
-  release. `packaging/build_windows.ps1` now produces a **one-folder portable bundle**
+  `_MEI…` directory under `%TEMP%`. The failed rc1 asset was withdrawn before rc2 was
+  published. `packaging/build_windows.ps1` now produces a **one-folder portable bundle**
   (`_internal` beside the executable) in a ZIP and does not perform one-file extraction
   at startup. The extracted ZIP was verified by the author's agent: `--version` returned
   `0.244.0`; a real window opened with title `Mega Nour Image Measurement Tool 0.244.0`,
   was responsive and closed gracefully; no `_MEI` directory was created. Full packaged
-  mouse-driven workflow and owner acceptance remain pending. The corrected candidate is
-  `0.244.0-rc2`, still a private draft, with artifact hashes recorded there.
+  full packaged workflow test remains pending. The corrected candidate is
+  `0.244.0-rc2`, published 24 December 2026 as a public pre-release with artifact hashes
+  and explicit candidate limitations in its release notes.
 - Prepared `.zenodo.json` deposit metadata aligned with the version, author ORCID and
   MIT licence. **It is metadata preparation only; nothing has been deposited and no
   DOI exists.**
 - Distribution checks: `CITATION.cff` validates against schema 1.2.0 using cffconvert;
   `python -m build` created the sdist and wheel; both passed `twine check`.
-  Artifact-specific byte sizes and SHA-256 values are recorded with the release draft
-  rather than in source files (to avoid self-referential changes to package contents).
+  Artifact-specific byte sizes and SHA-256 values are recorded with the GitHub
+  pre-release rather than in source files (to avoid self-referential changes to package
+  contents).
 - An **internal read-only audit of the author's local garlic dataset** (24 December
   2026). It reproduced the 5,133/5,311 counts, medians, proportions and the 22.34 mm
   group mean; verified the 45-file lineage; and clarified that 25–45 mm cannot be a hard
@@ -84,7 +87,7 @@ archival work that remains.
    ZIP passed extracted `--version` and real window startup/responsiveness/graceful-close
    checks, with no `_MEI` extraction. The owner must still extract and try the full
    workflow and accept any Windows SmartScreen decision. The draft is not an official
-   release and there is no DOI.
+   pre-release and there is no DOI.
 4. **Independent scientific validation.** Document reference traceability, calibration
    at the object plane, accuracy against an independent instrument, repeatability,
    observer agreement and uncertainty. No empirical accuracy figure is claimed yet.
@@ -112,11 +115,13 @@ archival work that remains.
 - [x] GitHub Actions passes on Python 3.12: Ubuntu 104/104 including GUI; hosted
   Windows 103 passed with only one GUI instantiation skipped for missing Tcl/Tk
   runner data. All measurement/session/export/CLI tests pass on both.
-- [x] One-file rc1 failure reproduced before app startup; asset withdrawn from draft.
+- [x] One-file rc1 failure reproduced before app startup; asset withdrawn.
 - [x] Corrected one-folder portable ZIP built by checked-in script, extracted and
   startup-tested: version output, real titled responsive window, graceful close,
   no `_MEI` extraction.
-- [ ] Full packaged mouse-driven workflow verified by owner and official release published.
+- [ ] Full packaged mouse-driven workflow verified by owner; stable release published.
+- [x] Corrected rc2 portable bundle published as an explicitly labelled GitHub
+  pre-release with checksums and candidate limitations (not stable; no DOI).
 - [ ] Independent accuracy/repeatability validation documented.
 - [x] Internal read-only audit reproduced aggregate statistics and traced 45-file lineage.
 - [x] Runtime pinned (Pillow 12.3.0) and CI coverage floor 85% enforced and met.

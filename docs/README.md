@@ -11,7 +11,7 @@ measurement implementation. It is not yet a DOI-bearing archival release.
 | [`export-format.md`](export-format.md) | Data users, statisticians | Complete CSV data dictionary and semantics |
 | [`validation-protocol.md`](validation-protocol.md) | Researchers, reviewers | **Draft protocol only — study not yet conducted** |
 | [`publication-status.md`](publication-status.md) | Authors, reviewers | What is complete and what remains before DOI |
-| [`measurement-integrity.md`](measurement-integrity.md) | Researchers, reviewers | **Unverified draft — not for citation as evidence** |
+| [`measurement-integrity.md`](measurement-integrity.md) | Researchers, reviewers | Internally re-audited working note — not independently validated or for citation as accuracy proof |
 | [`../CHANGELOG.md`](../CHANGELOG.md) | All readers | Version history and defects corrected |
 | [`../CITATION.cff`](../CITATION.cff) | Citation tools | Development metadata for 0.244.0; no DOI |
 
