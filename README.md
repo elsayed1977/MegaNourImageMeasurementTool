@@ -117,13 +117,13 @@ pytest -q
 ruff check .
 ```
 
-GitHub Actions run `51647500395` on the tested commit passed all three jobs on
-24 December 2026. On Ubuntu Python 3.12, `87 passed` including the GUI workflow under
-Xvfb. On hosted Windows Python 3.12, `86 passed, 1 skipped`: that runner's Python lacks a
-usable `tk.tcl`, so only the GUI test is skipped there; every measurement, session and
-export test ran. On the author's local Windows Python 3.14 environment the full suite
-including both GUI tests passed (`87 passed`). Ruff is now a blocking CI step. Earlier
-CI failures were caused by an account-level billing lock; GitHub Support cleared it on
+GitHub Actions runs the suite on Python 3.12 for Ubuntu (under Xvfb for the GUI tests)
+and Windows, plus repository metadata checks. The expanded suite now has **102 tests**.
+The final local Windows Python 3.14 run and CI run `51655120499` on `3f6d7be` both
+reported `102 passed` on each platform tested, with no skips. Local total line coverage
+is **90%** (100% for `core.py` and `export.py`, 97% for `session.py`, 81% for the Tk
+presentation layer); CI reports 89% total. Ruff is a blocking CI step. An earlier CI
+failure was caused by an account-level billing lock; GitHub Support cleared it on
 24 December 2026. Status is tracked in
 [`docs/publication-status.md`](docs/publication-status.md).
 
@@ -152,8 +152,9 @@ definition still require the author's scientific resolution.
   claimed here.
 - Manual measurement only; no automatic particle detection.
 - Accuracy, repeatability, observer agreement and measurement uncertainty must be
-  established by an independent validation study; no empirical uncertainty value is
-  claimed by this repository.
+  established by an independent validation study following
+  [`docs/validation-protocol.md`](docs/validation-protocol.md); no empirical uncertainty
+  value is claimed by this repository.
 - The numeric aggregates were reproduced internally, but 25–45 mm is incompatible with
   a hard range for the final data; the range definition and undocumented
   re-measurement/selection protocol still need scientific resolution.

@@ -37,12 +37,12 @@ This is a clean manual implementation, not a tag or archival release. It has no 
 
 ### Verification
 
-- Local Windows run on Python 3.14: `87 passed`, including both Tk workflow tests;
-  Ruff reports no issues.
-- GitHub Actions run `51647500395` on `2ba24f5` passed the Ubuntu Python 3.12,
-  Windows Python 3.12 and repository metadata jobs. Ubuntu: `87 passed`. Hosted
-  Windows: `86 passed, 1 skipped` — only GUI instantiation was skipped because that
-  runner lacks usable `tk.tcl`; all measurement tests ran.
+- Local Windows run on Python 3.14: `102 passed`, including all Tk workflow tests,
+  with 90% total line coverage (100% core/export, 97% session, 81% GUI); Ruff clean.
+- GitHub Actions run `51655120499` on `3f6d7be` passed Ubuntu Python 3.12, Windows
+  Python 3.12 and repository metadata jobs. Both test jobs reported `102 passed` and
+  89% total coverage, with no skipped tests on this run. The earlier hosted-Windows Tk
+  data issue did not recur.
 - A local PyInstaller candidate executable was produced and its SHA-256 recorded in
   the development notes, but it has not been published as an official release asset.
   Independent accuracy validation and DOI remain outstanding.

@@ -19,12 +19,12 @@ archival work that remains.
   SHA-256/UTC provenance, CSV round-tripping, failed-export atomicity and the Tk workflow.
 - A byte-exact archival copy of the historical v0.243 shipped source under
   `legacy/v0.243/`, with its SHA-256 and the original executable's SHA-256 recorded.
-- A passing GitHub Actions run on this implementation: `51647500395` on `2ba24f5`
-  succeeded for all three jobs on 24 December 2026. Ubuntu Python 3.12 reported
-  `87 passed` (including GUI under Xvfb). Hosted Windows Python 3.12 reported
-  `86 passed, 1 skipped`: the hosted Python lacked usable `tk.tcl`, so only GUI
-  instantiation was skipped; all measurement, session and export tests ran. The full
-  suite including GUI passed locally on Windows Python 3.14 (`87 passed`).
+- A passing expanded GitHub Actions run on this implementation: `51655120499` on
+  `3f6d7be` succeeded for all three jobs on 24 December 2026. Both Ubuntu and Windows
+  Python 3.12 test jobs reported **`102 passed`**, no skips, and 89% total coverage.
+  The local Windows Python 3.14 run also reported `102 passed` with 90% coverage
+  (core/export 100%, session 97%, GUI presentation 81%). A previous hosted-Windows run
+  lacked `tk.tcl`; the final run did not have that skip.
 - A locally built, not-yet-published PyInstaller x64 candidate
   `MNIMT-v0.244.0-win64.exe` (34,204,739 bytes; SHA-256
   `ebabd62b8c316b919cafdc1a14a969e3a004272e94e2cd5b0d969da1e156eafd`).
@@ -52,9 +52,10 @@ archival work that remains.
 
 ## What remains before a DOI
 
-1. **Review and retain the passing CI.** `51647500395` passed on Ubuntu and Windows
-   Python 3.12 plus metadata; the one environment-specific GUI skip on hosted Windows
-   must stay clearly disclosed. The local Windows 3.14 run exercised that GUI test.
+1. **Review and retain the passing CI.** `51655120499` passed 102 tests on each of
+   Ubuntu and Windows Python 3.12, including GUI tests, plus metadata and lint. CI
+   coverage is 89%; local Windows 3.14 coverage is 90%. No test was skipped in the
+   final run.
 2. **Decide what gets archived.** Recommended: archive exact v0.243 separately as a
    historical baseline, and release the corrected 0.244.0 only when the gate below is
    met. Do not call the corrected implementation v1.0.0 without its remaining validation.
@@ -86,8 +87,8 @@ archival work that remains.
 - [x] Historical source archived unchanged with matching checksum.
 - [x] Real core and workflow tests written; no measurement test is skipped.
 - [x] Local lint clean and complete local suite passes.
-- [x] GitHub Actions passes for this implementation on Python 3.12 (Ubuntu + Windows;
-  full GUI locally, hosted Windows GUI skipped for missing Tk data).
+- [x] GitHub Actions passes 102 tests for this implementation on Python 3.12
+  (Ubuntu + Windows, including GUI, no skips).
 - [x] Candidate executable built locally and checksummed.
 - [ ] Candidate executable launch-tested and published as an official release asset.
 - [ ] Independent accuracy/repeatability validation documented.
