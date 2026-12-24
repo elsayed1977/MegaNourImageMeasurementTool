@@ -37,15 +37,22 @@ This is a clean manual implementation, not a tag or archival release. It has no 
 
 ### Verification
 
-- Local Windows run on Python 3.14: `102 passed`, including all Tk workflow tests,
-  with 90% total line coverage (100% core/export, 97% session, 81% GUI); Ruff clean.
-- GitHub Actions run `51655120499` on `3f6d7be` passed Ubuntu Python 3.12, Windows
-  Python 3.12 and repository metadata jobs. Both test jobs reported `102 passed` and
-  89% total coverage, with no skipped tests on this run. The earlier hosted-Windows Tk
-  data issue did not recur.
+- Local Windows run on Python 3.14: `103 passed`, including all Tk workflow tests,
+  with 90.04% total line coverage (100% core/export, 97% session, 81% GUI); Ruff clean.
+- GitHub Actions run `51657804475` on `27eeadf` passed Ubuntu Python 3.12, Windows
+  Python 3.12 and repository metadata jobs, with Pillow 12.3.0 pinned and the 85%
+  coverage gate enforced. Ubuntu: `103 passed`, 88.69% coverage. Hosted Windows:
+  `101 passed, 2 skipped`, 87.03% coverage — the skips are GUI instantiation only
+  because that hosted Python lacks usable Tcl/Tk `init.tcl`; all measurement tests ran.
 - A local PyInstaller candidate executable was produced and its SHA-256 recorded in
   the development notes, but it has not been published as an official release asset.
   Independent accuracy validation and DOI remain outstanding.
+- Reproducible build script `packaging/build_windows.ps1` was executed successfully.
+  Its rebuilt candidate is 34,205,722 bytes, SHA-256
+  `e16a90ea67a5ef4249eeda655356a5c8bd961d48baad276edbf39d3c7420a9ea`, with a
+  matching `.sha256` file. `.zenodo.json` deposit metadata is prepared but not deposited.
+- `cffconvert` validated `CITATION.cff` against CFF 1.2.0. Source and wheel builds
+  completed (sdist 34,769 bytes; wheel 21,308 bytes) and both passed `twine check`.
 
 ### Internal dataset audit — 24 December 2026
 

@@ -19,15 +19,26 @@ archival work that remains.
   SHA-256/UTC provenance, CSV round-tripping, failed-export atomicity and the Tk workflow.
 - A byte-exact archival copy of the historical v0.243 shipped source under
   `legacy/v0.243/`, with its SHA-256 and the original executable's SHA-256 recorded.
-- A passing expanded GitHub Actions run on this implementation: `51655120499` on
-  `3f6d7be` succeeded for all three jobs on 24 December 2026. Both Ubuntu and Windows
-  Python 3.12 test jobs reported **`102 passed`**, no skips, and 89% total coverage.
-  The local Windows Python 3.14 run also reported `102 passed` with 90% coverage
-  (core/export 100%, session 97%, GUI presentation 81%). A previous hosted-Windows run
-  lacked `tk.tcl`; the final run did not have that skip.
-- A locally built, not-yet-published PyInstaller x64 candidate
-  `MNIMT-v0.244.0-win64.exe` (34,204,739 bytes; SHA-256
-  `ebabd62b8c316b919cafdc1a14a969e3a004272e94e2cd5b0d969da1e156eafd`).
+- A passing expanded GitHub Actions run on this implementation: `51657804475` on
+  `27eeadf` succeeded for all three jobs on 24 December 2026. Ubuntu Python 3.12
+  reported **`103 passed`**, no skips, and 88.69% total coverage. Hosted Windows
+  Python 3.12 reported `101 passed, 2 skipped` and 87.03% coverage; the two skips are
+  GUI instantiation only because that runner's Python lacks usable Tcl/Tk `init.tcl`.
+  Every measurement, session, export and CLI test ran on Windows. The local Windows
+  Python 3.14 run passed all 103 tests with 90.04% coverage (core/export 100%, session
+  97%, Tk presentation 81%). CI enforces the 85% coverage minimum and pins Pillow
+  12.3.0 on both platforms.
+- Reproducible local build files under `packaging/`: the checked-in PowerShell script
+  was executed successfully and produced the not-yet-official candidate
+  `MNIMT-v0.244.0-win64.exe` (34,205,722 bytes; SHA-256
+  `e16a90ea67a5ef4249eeda655356a5c8bd961d48baad276edbf39d3c7420a9ea`) plus a matching
+  `.sha256` file.
+- Prepared `.zenodo.json` deposit metadata aligned with the version, author ORCID and
+  MIT licence. **It is metadata preparation only; nothing has been deposited and no
+  DOI exists.**
+- Distribution checks: `CITATION.cff` validates against schema 1.2.0 using cffconvert;
+  `python -m build` created `mnimt-0.244.0.tar.gz` (34,769 bytes) and
+  `mnimt-0.244.0-py3-none-any.whl` (21,308 bytes); both passed `twine check`.
 - An **internal read-only audit of the author's local garlic dataset** (24 December
   2026). It reproduced the 5,133/5,311 counts, medians, proportions and the 22.34 mm
   group mean; verified the 45-file lineage; and clarified that 25–45 mm cannot be a hard
@@ -52,10 +63,11 @@ archival work that remains.
 
 ## What remains before a DOI
 
-1. **Review and retain the passing CI.** `51655120499` passed 102 tests on each of
-   Ubuntu and Windows Python 3.12, including GUI tests, plus metadata and lint. CI
-   coverage is 89%; local Windows 3.14 coverage is 90%. No test was skipped in the
-   final run.
+1. **Review and retain the passing CI.** `51657804475` passed all 103 tests on Ubuntu
+   Python 3.12 including GUI under Xvfb, and passed 101 of 103 on hosted Windows
+   Python 3.12 with only two GUI instantiations skipped for missing Tcl/Tk data. Lint
+   and metadata passed; the enforced 85% coverage floor was met (88.69% Ubuntu,
+   87.03% Windows). Local Windows 3.14 passed all 103 including GUI.
 2. **Decide what gets archived.** Recommended: archive exact v0.243 separately as a
    historical baseline, and release the corrected 0.244.0 only when the gate below is
    met. Do not call the corrected implementation v1.0.0 without its remaining validation.
@@ -87,12 +99,15 @@ archival work that remains.
 - [x] Historical source archived unchanged with matching checksum.
 - [x] Real core and workflow tests written; no measurement test is skipped.
 - [x] Local lint clean and complete local suite passes.
-- [x] GitHub Actions passes 102 tests for this implementation on Python 3.12
-  (Ubuntu + Windows, including GUI, no skips).
-- [x] Candidate executable built locally and checksummed.
+- [x] GitHub Actions passes on Python 3.12: Ubuntu 103/103 including GUI; hosted
+  Windows 101 passed with only two GUI instantiations skipped for missing Tcl/Tk
+  runner data. All measurement/session/export/CLI tests pass on both.
+- [x] Candidate executable built locally by the checked-in script and checksummed.
 - [ ] Candidate executable launch-tested and published as an official release asset.
 - [ ] Independent accuracy/repeatability validation documented.
 - [x] Internal read-only audit reproduced aggregate statistics and traced 45-file lineage.
+- [x] Runtime pinned (Pillow 12.3.0) and CI coverage floor 85% enforced and met.
+- [x] Prepared `.zenodo.json` metadata (not deposited; no DOI).
 - [ ] Numerical inconsistency in legacy case note resolved or claim withdrawn.
 - [ ] Final documentation, version, release date and archival metadata verified.
 - [ ] DOI assigned and resolver checked; only then added to README/CFF/paper.

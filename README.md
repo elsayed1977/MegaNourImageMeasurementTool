@@ -119,12 +119,18 @@ ruff check .
 
 GitHub Actions runs the suite on Python 3.12 for Ubuntu (under Xvfb for the GUI tests)
 and Windows, plus repository metadata checks. The expanded suite now has **103 tests**.
-The final local Windows Python 3.14 run and CI run `51655120499` on `3f6d7be` both
-reported a fully passing suite with no skips. Local total line coverage
-is **90%** (100% for `core.py` and `export.py`, 97% for `session.py`, 81% for the Tk
-presentation layer); CI reports 89% total. Ruff is a blocking CI step. An earlier CI
-failure was caused by an account-level billing lock; GitHub Support cleared it on
-24 December 2026. Status is tracked in
+The local Windows Python 3.14 run and Ubuntu CI run `51657804475` on `27eeadf` both
+reported `103 passed` with no skips. On hosted Windows Python 3.12 the same run reported
+`101 passed, 2 skipped`: only GUI instantiation was skipped because that runner's
+Python lacks usable Tcl/Tk (`init.tcl`); every measurement, session, export and CLI
+test ran and passed. Local total line coverage is **90.04%** (100% for `core.py` and
+`export.py`, 97% for `session.py`, 81% for Tk presentation); CI enforces an 85%
+minimum and reported 88.69% on Ubuntu and 87.03% on Windows. The runtime is pinned to
+Pillow 12.3.0 and installs that exact version on both CI platforms. Ruff is a blocking
+CI step. `CITATION.cff` validates against CFF schema 1.2.0 with `cffconvert`;
+`python -m build` produces the sdist and wheel and both pass `twine check`.
+An earlier CI failure was caused by an account-level billing lock; GitHub Support
+cleared it on 24 December 2026. Status is tracked in
 [`docs/publication-status.md`](docs/publication-status.md).
 
 **What this does and does not mean.** Passing these tests shows that the implemented
