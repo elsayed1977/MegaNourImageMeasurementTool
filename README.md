@@ -4,13 +4,18 @@
 and optional plausibility flags — for agricultural, materials and other image-based
 research.**
 
-> **Release status (24 December 2026):** `v0.244.0-rc2` is a **public pre-release
-> validation candidate** on [GitHub Releases](https://github.com/elsayed1977/MegaNourImageMeasurementTool/releases/tag/v0.244.0-rc2).
-> Its supported binary asset is the portable one-folder ZIP; extract the entire archive
-> before running. It has **no DOI yet** and has not undergone an independent accuracy
-> study. It is not a claim of validated accuracy. The original v0.243 desktop baseline
-> is preserved separately under [`legacy/v0.243/`](legacy/v0.243/README.md) with its
-> original SHA-256 hash.
+> **Release status (25 December 2026):** `v0.244.0-rc3` is a **public pre-release
+> validation candidate** on [GitHub Releases](https://github.com/elsayed1977/MegaNourImageMeasurementTool/releases/tag/v0.244.0-rc3)
+> and is **archived by Zenodo**. The version-specific DOI is
+> [**10.5281/zenodo.25615582**](https://doi.org/10.5281/zenodo.25615582); the concept DOI
+> for all versions is [10.5281/zenodo.25615581](https://doi.org/10.5281/zenodo.25615581).
+> Zenodo archives the repository source snapshot; the attached Windows portable ZIP and
+> Python distributions remain available on the GitHub release. The supported binary is
+> a one-folder ZIP: extract the entire archive before running. Independent physical
+> accuracy/repeatability validation has **not** been done; this archival DOI is not a
+> claim of validated accuracy. The original v0.243 desktop baseline is preserved
+> separately under [`legacy/v0.243/`](legacy/v0.243/README.md) with its original SHA-256
+> hash.
 
 ---
 
@@ -186,15 +191,20 @@ See [`docs/publication-status.md`](docs/publication-status.md) for the release g
 | `docs/` | User manual, export format, architecture, validation protocol, release status, internally audited integrity note |
 | `examples/` | How to generate a non-research synthetic check image |
 | `packaging/` | Reproducible one-folder PyInstaller Windows portable ZIP, launcher and extracted-use instructions (unsigned candidate) |
-| `.zenodo.json` | Prepared Zenodo deposit metadata; the public GitHub pre-release does not itself create a DOI |
+| `.zenodo.json` | Zenodo deposit metadata used for the archived `v0.244.0-rc3` pre-release |
 
 ## Citation and licence
 
-No DOI exists yet. Metadata for the public `v0.244.0-rc2` pre-release is in
-[`CITATION.cff`](CITATION.cff); cite the repository/release URL for the time being, but
-do not represent the candidate as an archived validated version. If an authentic archive
-record is created, its real version-specific DOI and concept DOI will be added.
-`.zenodo.json` prepares deposit metadata but does not itself create or imply a DOI.
+MNIMT is archived on Zenodo as a **research-software pre-release**, not as a validated
+accuracy claim. The version-specific DOI for the archived `v0.244.0-rc3` source snapshot
+is [**10.5281/zenodo.25615582**](https://doi.org/10.5281/zenodo.25615582); cite this DOI
+for the archived version. The concept DOI
+[10.5281/zenodo.25615581](https://doi.org/10.5281/zenodo.25615581) identifies all
+versions and should be used only when a version-independent citation is intended. The
+Zenodo deposit contains the GitHub source snapshot; use the GitHub pre-release for the
+compiled portable ZIP and wheel/sdist. Metadata for citation is also in
+[`CITATION.cff`](CITATION.cff). The DOI records the software artifact; it does not
+certify measurement accuracy.
 
 The code and the v0.243 baseline are released under the **MIT License**; see
 [`LICENSE`](LICENSE).

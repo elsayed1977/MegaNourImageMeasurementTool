@@ -156,7 +156,10 @@ software, not as a validated analysis solution.
 
 ## 8. Citation status
 
-There is **no DOI for this note or for the software**. This note is an internally
-audited working record, not a peer-reviewed validated result and not proof of
-measurement accuracy. See [`publication-status.md`](publication-status.md) and the
-candidate implementation in [`architecture.md`](architecture.md).
+This note itself is an internally audited working record, not a peer-reviewed validated
+result and not proof of measurement accuracy. The software has an archival research
+pre-release DOI, [10.5281/zenodo.25615582](https://doi.org/10.5281/zenodo.25615582)
+(concept DOI `10.5281/zenodo.25615581`), but that DOI records the software artifact and
+does **not** validate the measurement-integrity numbers or accuracy claims in this note.
+See [`publication-status.md`](publication-status.md) and the candidate implementation in
+[`architecture.md`](architecture.md).

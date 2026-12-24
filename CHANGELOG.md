@@ -4,9 +4,12 @@ All notable changes to **Mega Nour Image Measurement Tool** are recorded here. E
 distinguish the historical desktop baseline, repository documentation and corrected
 implementation; an entry is not a claim that a downloadable release exists.
 
-## [0.244.0] — corrected research candidate (24 December 2026; public pre-release `v0.244.0-rc2`)
+## [0.244.0] — corrected research candidate (archived public pre-release `v0.244.0-rc3`, 24 December 2026)
 
-This is a clean manual implementation, not a tag or archival release. It has no DOI.
+This is a clean manual implementation archived on Zenodo as a research-software
+pre-release. Version DOI **10.5281/zenodo.25615582**; concept DOI
+**10.5281/zenodo.25615581**. The DOI identifies the source snapshot and is not a claim
+of independently validated measurement accuracy.
 
 ### Added
 
@@ -52,12 +55,13 @@ This is a clean manual implementation, not a tag or archival release. It has no 
   The ZIP was extracted to a fresh folder; `--version` returned `0.244.0`, the real Tk
   window opened with the expected title, stayed responsive and closed gracefully, and no
   `_MEI` directory was created. The full mouse-driven workflow in the packaged build
-  still awaits owner verification. Not an official release; independent accuracy
-  validation and DOI remain outstanding. `.zenodo.json` is prepared, not deposited.
+  still awaits detailed verification. This is an archival pre-release, not a stable
+  validated release; independent accuracy validation remains outstanding.
 - `cffconvert` validated `CITATION.cff` against CFF 1.2.0. Source and wheel builds
   completed and both passed `twine check`; their checksums accompany the public
-  `v0.244.0-rc2` pre-release. This remains a validation candidate, not a claim of
-  accuracy; no DOI has been assigned.
+  `v0.244.0-rc2` pre-release. rc3 was published after Zenodo integration was enabled
+  and archived with the DOI above. It remains a validation candidate, not a claim of
+  accuracy.
 
 ### Internal dataset audit — 24 December 2026
 

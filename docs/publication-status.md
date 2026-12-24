@@ -1,10 +1,12 @@
 # Publication status and release gate
 
-**Status checked:** 24 December 2026
+**Status checked:** 25 December 2026
 
-**Current status:** corrected implementation published as **`v0.244.0-rc2` public
-pre-release validation candidate** on GitHub Releases. It is **not stable/independently
-validated**; it is not yet DOI-archived and **no DOI exists**.
+**Current status:** corrected implementation published as **`v0.244.0-rc3` public
+pre-release validation candidate**, archived by Zenodo. Version DOI
+**10.5281/zenodo.25615582**; concept DOI **10.5281/zenodo.25615581**. This archival DOI
+identifies the software source snapshot and is **not a claim of independent accuracy or
+repeatability validation**, which remains pending.
 
 This page separates implemented and tested capabilities from the validation and
 archival work that remains.
@@ -42,9 +44,15 @@ archival work that remains.
   full packaged workflow test remains pending. The corrected candidate is
   `0.244.0-rc2`, published 24 December 2026 as a public pre-release with artifact hashes
   and explicit candidate limitations in its release notes.
-- Prepared `.zenodo.json` deposit metadata aligned with the version, author ORCID and
-  MIT licence. **It is metadata preparation only; nothing has been deposited and no
-  DOI exists.**
+- **Zenodo archival record created:** version DOI
+  [10.5281/zenodo.25615582](https://doi.org/10.5281/zenodo.25615582), concept DOI
+  [10.5281/zenodo.25615581](https://doi.org/10.5281/zenodo.25615581). GitHub–Zenodo
+  integration was enabled by the owner on 25 December 2026; `v0.244.0-rc3` was
+  published afterward and archived as a source snapshot (one ZIP, 100,241 bytes;
+  MD5 `a13c2127f393e8def483ea0709034c71`). Zenodo record `25615582` is published,
+  findable and linked to the GitHub tag. DataCite confirms Software, MIT, ORCID
+  `0000-0003-1839-7571`, version `0.244.0`, issued 2026-12-24. Compiled binaries are
+  attached to the GitHub release, not included in the Zenodo source ZIP.
 - Distribution checks: `CITATION.cff` validates against schema 1.2.0 using cffconvert;
   `python -m build` created the sdist and wheel; both passed `twine check`.
   Artifact-specific byte sizes and SHA-256 values are recorded with the GitHub
@@ -72,22 +80,24 @@ archival work that remains.
 | Broken automatic-detection controls | Removed from the corrected interface; manual-only is stated explicitly. |
 | Prototype logging and error handling | Invalid inputs produce visible errors; no silent fallback. |
 
-## What remains before a DOI
+## Verification and remaining work after archival
 
 1. **Review and retain the passing CI.** `51670469304` passed all 104 tests on Ubuntu
    Python 3.12 including GUI under Xvfb, and passed 103 of 104 on hosted Windows
    Python 3.12 with only one GUI instantiation skipped for missing Tcl/Tk data. Lint
    and metadata passed; the enforced 85% coverage floor was met (88.69% Ubuntu,
    87.47% Windows). Local Windows 3.14 passed all 104 including GUI.
-2. **Decide what gets archived.** Recommended: archive exact v0.243 separately as a
-   historical baseline, and release the corrected 0.244.0 only when the gate below is
-   met. Do not call the corrected implementation v1.0.0 without its remaining validation.
-3. **Verify the corrected one-folder candidate and publish it officially.** rc1 failed
-   before startup in PyInstaller's one-file temp extraction. The rc2 one-folder portable
-   ZIP passed extracted `--version` and real window startup/responsiveness/graceful-close
-   checks, with no `_MEI` extraction. The owner must still extract and try the full
-   workflow and accept any Windows SmartScreen decision. The draft is not an official
-   pre-release and there is no DOI.
+2. **Archival record created.** The rc3 GitHub pre-release was published after the
+   owner enabled Zenodo integration and was archived as a software source snapshot.
+   Version DOI `10.5281/zenodo.25615582` and concept DOI `10.5281/zenodo.25615581`
+   are published/findable. Zenodo contains the source snapshot ZIP; its GitHub release
+   carries the byte-identical rc2 portable binaries and distributions. The archival
+   record does not elevate the software to a stable validated release.
+3. **Finish verification of the one-folder candidate.** rc1 failed before startup in
+   PyInstaller one-file temp extraction and was withdrawn. The corrected rc2/rc3
+   portable ZIP passed extracted `--version`, real window startup/responsiveness and
+   graceful-close checks, with no `_MEI` extraction. Detailed confirmation of the full
+   mouse-driven workflow in the packaged build remains a software-quality follow-up.
 4. **Independent scientific validation.** Document reference traceability, calibration
    at the object plane, accuracy against an independent instrument, repeatability,
    observer agreement and uncertainty. No empirical accuracy figure is claimed yet.
@@ -99,12 +109,13 @@ archival work that remains.
    original calibration log. Document the re-measurement/selection protocol, justify or
    remove the swap, relabel the derived scale, and reconcile the agronomic range before
    citing the case as validated evidence.
-6. **Finalize version and metadata.** Set the actual release date, validate
-   `CITATION.cff`, and ensure repository description/README describe only delivered
-   features. No placeholder DOI.
-7. **Mint the DOI after archiving.** Create a tagged GitHub Release, archive it through
-   Zenodo or another recognised archive, verify the DOI resolves to the correct files
-   and metadata, then add it to the citation metadata and manuscript.
+6. **Finalize metadata.** The citation and README now carry the real DOI; the archive
+   date is 2026-12-24 and the release remains labelled as a pre-release research
+   candidate. No placeholder DOI is used.
+7. **Archival and identifier verification completed.** DataCite returned the record as
+   Software, findable, MIT, version 0.244.0, creator ORCID `0000-0003-1839-7571`;
+   related identifiers link the GitHub tag `v0.244.0-rc3` and concept DOI. The DOI
+   registry API for the version DOI is active at Zenodo record `25615582`.
 
 ## Release gate checklist
 
@@ -120,15 +131,20 @@ archival work that remains.
   startup-tested: version output, real titled responsive window, graceful close,
   no `_MEI` extraction.
 - [ ] Full packaged mouse-driven workflow verified by owner; stable release published.
-- [x] Corrected rc2 portable bundle published as an explicitly labelled GitHub
-  pre-release with checksums and candidate limitations (not stable; no DOI).
+- [x] Corrected portable bundle published as explicitly labelled GitHub pre-releases
+  with checksums and candidate limitations (rc2, then rc3 archived).
 - [ ] Independent accuracy/repeatability validation documented.
 - [x] Internal read-only audit reproduced aggregate statistics and traced 45-file lineage.
 - [x] Runtime pinned (Pillow 12.3.0) and CI coverage floor 85% enforced and met.
-- [x] Prepared `.zenodo.json` metadata (not deposited; no DOI).
+- [x] Zenodo integration enabled; rc3 archived with published, findable Software DOI.
 - [ ] Numerical inconsistency in legacy case note resolved or claim withdrawn.
-- [ ] Final documentation, version, release date and archival metadata verified.
-- [ ] DOI assigned and resolver checked; only then added to README/CFF/paper.
+- [x] Final documentation, version, release date and archival metadata verified.
+- [x] DOI assigned and DataCite/DOI resolver checked; added to README and CITATION.cff.
 
-No DOI exists for this candidate. The GitHub URL is not a DOI. Until a genuine archival
-record exists, do not cite a placeholder or invent a DOI.
+**Citation:** Ali, E. A. E. (2026). *Mega Nour Image Measurement Tool (MNIMT) 0.244.0:
+manual calibrated two-point image measurement with recorded provenance* (pre-release
+`v0.244.0-rc3`) [Software]. Zenodo.
+https://doi.org/10.5281/zenodo.25615582 . Cite the version-specific DOI for this
+archived version; the concept DOI https://doi.org/10.5281/zenodo.25615581 links versions.
+The record includes the source snapshot and does not claim independent accuracy
+validation. The GitHub URL alone is not a DOI.

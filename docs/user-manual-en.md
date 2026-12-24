@@ -106,5 +106,7 @@ to read the fields.
   software's computed values are not an uncertainty budget.
 - Do not claim automatic detection, bilingual RTL interface or Excel export for this
   release; those features are not present in 0.244.0.
-- Cite the exact released version and its DOI when available. No DOI exists for this
-  development candidate yet.
+- Cite the exact archived version and its DOI. The Zenodo version DOI for the
+  `v0.244.0-rc3` research pre-release is https://doi.org/10.5281/zenodo.25615582 ;
+  concept DOI: https://doi.org/10.5281/zenodo.25615581 . The DOI records the software
+  source snapshot and does not certify measurement accuracy.

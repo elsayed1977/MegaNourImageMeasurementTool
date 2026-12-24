@@ -13,7 +13,7 @@ measurement implementation. It is not yet a DOI-bearing archival release.
 | [`publication-status.md`](publication-status.md) | Authors, reviewers | What is complete and what remains before DOI |
 | [`measurement-integrity.md`](measurement-integrity.md) | Researchers, reviewers | Internally re-audited working note — not independently validated or for citation as accuracy proof |
 | [`../CHANGELOG.md`](../CHANGELOG.md) | All readers | Version history and defects corrected |
-| [`../CITATION.cff`](../CITATION.cff) | Citation tools | Development metadata for 0.244.0; no DOI |
+| [`../CITATION.cff`](../CITATION.cff) | Citation tools | Archived pre-release metadata for 0.244.0 with version and concept DOIs |
 
 ## Documents deliberately not claimed
 

@@ -1,13 +1,21 @@
 cff-version: 1.2.0
 message: >-
-  Citation metadata for MNIMT 0.244.0-rc2, a public pre-release research candidate.
-  It has not yet been assigned a DOI. Cite the repository or the versioned pre-release
-  URL for now; do not invent a DOI. This candidate does not claim independent accuracy
+  Citation metadata for MNIMT 0.244.0-rc3, an archived public pre-release research
+  candidate. Prefer the version-specific Zenodo DOI for this archived version; the
+  concept DOI identifies all versions. The archive does not claim independent accuracy
   validation.
 title: "Mega Nour Image Measurement Tool (MNIMT): an offline desktop tool for manual calibrated two-point image measurement with recorded provenance"
 type: software
 version: 0.244.0
 date-released: 2026-12-24
+doi: 10.5281/zenodo.25615582
+identifiers:
+  - type: doi
+    value: 10.5281/zenodo.25615582
+    description: "Version-specific DOI for the archived v0.244.0-rc3 pre-release source snapshot"
+  - type: doi
+    value: 10.5281/zenodo.25615581
+    description: "Concept DOI for all archived versions"
 license: MIT
 url: "https://github.com/elsayed1977/MegaNourImageMeasurementTool"
 repository-code: "https://github.com/elsayed1977/MegaNourImageMeasurementTool"
