@@ -118,9 +118,9 @@ ruff check .
 ```
 
 GitHub Actions runs the suite on Python 3.12 for Ubuntu (under Xvfb for the GUI tests)
-and Windows, plus repository metadata checks. The expanded suite now has **102 tests**.
+and Windows, plus repository metadata checks. The expanded suite now has **103 tests**.
 The final local Windows Python 3.14 run and CI run `51655120499` on `3f6d7be` both
-reported `102 passed` on each platform tested, with no skips. Local total line coverage
+reported a fully passing suite with no skips. Local total line coverage
 is **90%** (100% for `core.py` and `export.py`, 97% for `session.py`, 81% for the Tk
 presentation layer); CI reports 89% total. Ruff is a blocking CI step. An earlier CI
 failure was caused by an account-level billing lock; GitHub Support cleared it on
@@ -175,15 +175,18 @@ See [`docs/publication-status.md`](docs/publication-status.md) for the release g
 | `src/mnimt/__main__.py` | `mnimt` / `python -m mnimt` entry point |
 | `tests/` | Real unit, session, export, GUI and repository-invariant tests |
 | `legacy/v0.243/` | Byte-exact historical source snapshot and hashes |
-| `docs/` | User manual, export format, architecture, release status, integrity draft |
+| `docs/` | User manual, export format, architecture, validation protocol, release status, internally audited integrity note |
 | `examples/` | How to generate a non-research synthetic check image |
+| `packaging/` | Reproducible PyInstaller Windows build script and launcher (unsigned candidate) |
+| `.zenodo.json` | Prepared Zenodo deposit metadata; no DOI exists until an archive is actually created |
 
 ## Citation and licence
 
 No DOI exists yet. Provisional development metadata are in
 [`CITATION.cff`](CITATION.cff); the repository URL may be cited for the time being, but
 do not represent it as a released archived version. After a tagged archival release a
-real version-specific DOI and concept DOI will be added.
+real version-specific DOI and concept DOI will be added. `.zenodo.json` prepares the
+deposit metadata but does not itself create or imply a DOI.
 
 The code and the v0.243 baseline are released under the **MIT License**; see
 [`LICENSE`](LICENSE).

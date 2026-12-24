@@ -1,0 +1,26 @@
+{
+  "title": "Mega Nour Image Measurement Tool (MNIMT) 0.244.0: manual calibrated two-point image measurement with recorded provenance",
+  "upload_type": "software",
+  "version": "0.244.0",
+  "language": "eng",
+  "access_right": "open",
+  "license": "MIT",
+  "creators": [
+    {
+      "name": "Ali, Elsayed Ali Elsayed",
+      "affiliation": "Biosystem Engineering Department, Agricultural Engineering Research Institute (AEnRI), Agricultural Research Center (ARC), Dokki, Giza 12611, Egypt",
+      "orcid": "0000-0003-1839-7571"
+    }
+  ],
+  "keywords": [
+    "image analysis",
+    "dimensional measurement",
+    "manual measurement",
+    "calibration",
+    "measurement provenance",
+    "plausibility screening",
+    "agricultural engineering",
+    "research software"
+  ],
+  "description": "<p>MNIMT 0.244.0 is a corrected research-software candidate for offline manual two-point measurement of objects in digital images. It includes an image-scoped calibration workflow, strict length-then-width pairing, SHA-256 image fingerprints, UTC timestamps, software version and calibration provenance in every exported row, optional dimension-specific plausibility flags, full-precision CSV export and a manual Tk desktop interface.</p><p>The repository includes an unmodified v0.243 historical source snapshot with checksums, a corrected tested implementation, a user manual, architecture and export-format documentation and a draft independent accuracy/repeatability validation protocol. Automated synthetic workflow tests pass on Ubuntu and Windows Python 3.12. Independent physical accuracy and repeatability validation has not been completed, and raw research data are not included. This is not a claim of validated measurement accuracy.</p><p>The archived release is distributed under the MIT License. Citation must use the version-specific DOI minted by Zenodo for the archived version and may also give the concept DOI.</p>"
+}

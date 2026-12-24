@@ -2,4 +2,6 @@
 # Python >=3.12 · Windows 10/11 (64-bit)
 # tkinter is part of the Python standard library and is not listed here.
 # Measurement, session state and CSV export use only the standard library.
-Pillow>=10.0,<13.0
+# Exact runtime pin from the tested 0.244.0 build environment (Python 3.14 local,
+# Python 3.12 CI); pyproject.toml keeps a compatible range for library installs.
+Pillow==12.3.0

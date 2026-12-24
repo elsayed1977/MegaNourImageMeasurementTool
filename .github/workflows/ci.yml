@@ -50,11 +50,11 @@ jobs:
 
       - name: Run test suite (Linux with virtual display)
         if: runner.os == 'Linux'
-        run: xvfb-run -a pytest -q --cov --cov-report=term-missing
+        run: xvfb-run -a pytest -q --cov --cov-report=term-missing --cov-fail-under=85
 
       - name: Run test suite (Windows)
         if: runner.os == 'Windows'
-        run: pytest -q --cov --cov-report=term-missing
+        run: pytest -q --cov --cov-report=term-missing --cov-fail-under=85
 
   metadata:
     name: repository metadata checks

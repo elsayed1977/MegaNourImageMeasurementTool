@@ -8,10 +8,13 @@ research data. Behavioural measurement tests live in the other test modules.
 from __future__ import annotations
 
 import hashlib
+import json
 import re
 from pathlib import Path
 
 import pytest
+
+from mnimt import __version__
 
 ROOT = Path(__file__).resolve().parents[1]
 
@@ -55,6 +58,19 @@ def test_version_is_consistent() -> None:
         f"version mismatch: pyproject={py_version.group(1)} "
         f"citation={cff_version.group(1)}"
     )
+    assert __version__ == py_version.group(1), (
+        f"runtime version {__version__} differs from project version {py_version.group(1)}"
+    )
+
+
+def test_zenodo_metadata_matches_release_identity() -> None:
+    """Prepared archive metadata must not drift from the software version/licence."""
+    metadata = json.loads((ROOT / ".zenodo.json").read_text(encoding="utf-8"))
+    assert metadata["version"] == __version__
+    assert metadata["license"] == "MIT"
+    assert metadata["upload_type"] == "software"
+    assert any("0000-0003-1839-7571" in creator.get("orcid", "") for creator in metadata["creators"])
+    assert "not yet" in metadata["description"].lower() or "not been" in metadata["description"].lower()
 
 
 def test_citation_has_orcid() -> None:
