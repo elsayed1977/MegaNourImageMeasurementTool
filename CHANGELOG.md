@@ -36,10 +36,15 @@ This is a clean manual implementation, not a tag or archival release. It has no 
 
 ### Verification
 
-- Local Windows run on Python 3.14: all core, session, export and Tk workflow tests pass;
+- Local Windows run on Python 3.14: `87 passed`, including both Tk workflow tests;
   Ruff reports no issues.
-- GitHub Actions on Python 3.12 and an official executable build remain to be verified
-  for this candidate. Independent accuracy validation and DOI are also outstanding.
+- GitHub Actions run `51647500395` on `2ba24f5` passed the Ubuntu Python 3.12,
+  Windows Python 3.12 and repository metadata jobs. Ubuntu: `87 passed`. Hosted
+  Windows: `86 passed, 1 skipped` — only GUI instantiation was skipped because that
+  runner lacks usable `tk.tcl`; all measurement tests ran.
+- A local PyInstaller candidate executable was produced and its SHA-256 recorded in
+  the development notes, but it has not been published as an official release asset.
+  Independent accuracy validation and DOI remain outstanding.
 
 ## [Unreleased] — repository documentation correction and CI verification (2026-12-22; verified 2026-12-24)
 

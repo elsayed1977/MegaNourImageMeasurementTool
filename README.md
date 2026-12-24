@@ -117,10 +117,14 @@ pytest -q
 ruff check .
 ```
 
-GitHub Actions runs the suite on Python 3.12 for Ubuntu (under Xvfb for the GUI test) and
-Windows, plus repository metadata checks. Earlier CI failures were caused by an
-account-level billing lock; GitHub Support cleared it on 24 December 2026 and the
-existing workflow rerun succeeded. Status for this implementation is tracked in
+GitHub Actions run `51647500395` on the tested commit passed all three jobs on
+24 December 2026. On Ubuntu Python 3.12, `87 passed` including the GUI workflow under
+Xvfb. On hosted Windows Python 3.12, `86 passed, 1 skipped`: that runner's Python lacks a
+usable `tk.tcl`, so only the GUI test is skipped there; every measurement, session and
+export test ran. On the author's local Windows Python 3.14 environment the full suite
+including both GUI tests passed (`87 passed`). Ruff is now a blocking CI step. Earlier
+CI failures were caused by an account-level billing lock; GitHub Support cleared it on
+24 December 2026. Status is tracked in
 [`docs/publication-status.md`](docs/publication-status.md).
 
 **What this does and does not mean.** Passing these tests shows that the implemented
